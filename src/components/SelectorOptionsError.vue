@@ -1,5 +1,5 @@
 <template>
-  <v-sheet class="pt-10 pr-10 pb-8 pl-10" color="orange lighten-5">
+  <v-sheet class="pt-10 pr-10 pb-8 pl-10" color="orange-lighten-5">
     <div>
       <p>
         <span v-for="(part, index) in parsedErrorDetails" :key="index"
@@ -11,7 +11,7 @@
         Did you mean one of the following descriptions?
       </p>
       <div>
-        <v-sheet outlined class="pa-4 my-4">
+        <v-sheet border class="pa-4 my-4">
           <Description
             v-for="(option, ind) in getSortedOptions(error.options)"
             :key="ind"

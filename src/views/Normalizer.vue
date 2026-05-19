@@ -1,15 +1,13 @@
 <template>
   <v-container>
-    <v-layout>
-      <v-flex xs12>
-        <h1 class="display-1 mt-10">Normalizer</h1>
+    <v-row>
+      <v-col cols="12">
+        <h1 class="text-headline-large mt-10">Normalizer</h1>
 
-        <v-expansion-panels flat hover>
+        <v-expansion-panels flat expand-icon="mdi-help" collapse-icon="mdi-help" class="mt-1">
           <v-expansion-panel>
-            <v-expansion-panel-header expand-icon="mdi-help" disable-icon-rotate
-              >Normalize a variant description.</v-expansion-panel-header
-            >
-            <v-expansion-panel-content color="grey lighten-5">
+            <v-expansion-panel-title class="text-overline" style="text-transform: none; font-size: 0.8125rem; min-height: 28px; padding: 4px 24px;">Normalize a variant description.</v-expansion-panel-title>
+            <v-expansion-panel-text class="bg-grey-lighten-5">
               <p class="mt-5">
                 The Normalizer accepts as input an interpretable description and
                 provides as primary output its canonical (<a
@@ -23,30 +21,29 @@
                 If possible, consequences at the DNA, RNA and protein levels are
                 presented.
               </p>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
         <v-sheet elevation="2" class="pa-5 mt-5">
-          <v-row class="pt-1 pr-0">
-            <v-spacer></v-spacer>
-            <v-menu open-on-hover bottom left content-class="elevation-2">
-              <template #activator="{ on, attrs }">
-                <v-btn color="blue" icon v-bind="attrs" v-on="on">
+          <div class="d-flex justify-end">
+            <v-menu open-on-hover content-class="elevation-2">
+              <template #activator="{ props }">
+                <v-btn color="blue" icon variant="plain" v-bind="props">
                   <v-icon>mdi-dots-vertical</v-icon>
                 </v-btn>
               </template>
 
               <v-list>
                 <v-list-item class="text-right">
-                  <v-btn small text color="primary" @click="switchMode()">{{
+                  <v-btn size="small" variant="text" color="primary" @click="switchMode()">{{
                     getSwitchText()
                   }}</v-btn>
                 </v-list-item>
               </v-list>
             </v-menu>
-          </v-row>
-          <v-row v-if="mode == 'hgvs'" class="pt-5 pr-5 pl-5">
+          </div>
+          <v-row v-if="mode == 'hgvs'" class="pt-2 pr-5 pl-5">
             <v-text-field
               ref="refInputDescriptionTextBox"
               v-model="inputDescriptionTextBox"
@@ -75,12 +72,11 @@
                 >{{ example }}</span
               >
               <v-menu transition="slide-x-transition">
-                <template #activator="{ on, attrs }">
+                <template #activator="{ props }">
                   <span
                     class="example-link"
                     color="success"
-                    v-bind="attrs"
-                    v-on="on"
+                    v-bind="props"
                   >
                     ...
                   </span>
@@ -137,7 +133,7 @@
             </div>
           </v-row>
 
-          <v-row v-if="mode == 'sequence'" class="pt-5 pr-5 pl-5">
+          <v-row v-if="mode == 'sequence'" class="pt-2 pr-5 pl-5">
             <v-text-field
               v-model="sequence"
               class="pa-0 ma-0"
@@ -183,12 +179,12 @@
           </v-row>
         </v-sheet>
 
-        <v-overlay :absolute="true" :value="loadingOverlay">
+        <v-overlay contained v-model="loadingOverlay" class="align-center justify-center">
           <div class="text-center">
             <v-progress-circular :size="50" indeterminate></v-progress-circular>
-          </div>
-          <div class="text-center">
-            <v-btn class="mt-5" @click="cancelRequest"> Cancel </v-btn>
+            <div class="mt-5">
+              <v-btn @click="cancelRequest"> Cancel </v-btn>
+            </div>
           </div>
         </v-overlay>
 
@@ -198,7 +194,7 @@
           class="mt-10 mb-0"
           elevation="2"
           prominent
-          tile
+          rounded="0"
           :color="getNormalizedColor()"
           type="success"
         >
@@ -225,13 +221,13 @@
                 :tag="response.tag"
               />
             </v-col>
-            <v-col v-if="infoMessages()" class="shrink">
-              <v-tooltip bottom>
-                <template #activator="{ on, attrs }">
+            <v-col v-if="infoMessages()" cols="auto">
+              <v-tooltip location="bottom">
+                <template #activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
+                    v-bind="props"
                     icon
-                    v-on="on"
+                    variant="plain"
                     @click="showCorrections = !showCorrections"
                   >
                     <v-icon>
@@ -249,11 +245,11 @@
           v-if="connectionErrors"
           prominent
           type="error"
-          tile
           elevation="2"
+          rounded="0"
           class="mt-10"
           icon="mdi-network-off-outline"
-          color="grey darken-4"
+          color="grey-darken-4"
         >
           <v-row align="center">
             <v-col class="grow">
@@ -272,8 +268,8 @@
               ? 'warning'
               : 'error'
           "
-          tile
           elevation="2"
+          rounded="0"
           class="mt-10 mb-0"
         >
           <v-row align="center">
@@ -283,20 +279,20 @@
                 isGeneAsReferenceIdError() ||
                 isSelectorOptionsError()
               "
-              class="grow overline"
+              class="grow text-uppercase"
               >Additional information is required to be able to interpret this
               description</v-col
             >
-            <v-col v-else class="grow overline"
+            <v-col v-else class="grow text-uppercase"
               >Description could not be interpreted</v-col
             >
-            <v-col v-if="infoMessages()" class="shrink">
-              <v-tooltip bottom>
-                <template #activator="{ on, attrs }">
+            <v-col v-if="infoMessages()" cols="auto">
+              <v-tooltip location="bottom">
+                <template #activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
+                    v-bind="props"
                     icon
-                    v-on="on"
+                    variant="plain"
                     @click="showCorrections = !showCorrections"
                   >
                     <v-icon>
@@ -320,9 +316,9 @@
                 v-if="infoMessages() && showCorrections"
                 ref="refCorrections"
                 class="pt-5 pr-10 pb-5 pl-10"
-                color="grey lighten-5"
+                color="grey-lighten-5"
               >
-                <div v-if="correctionsPerformed()" class="overline">
+                <div v-if="correctionsPerformed()" class="text-uppercase">
                   Input Description
                 </div>
                 <div
@@ -332,13 +328,13 @@
                   {{ inputDescription }}
                 </div>
                 <div v-if="response.infos">
-                  <div class="overline">Corrections / Info Messages</div>
+                  <div class="text-uppercase">Corrections / Info Messages</div>
                   <v-alert
                     v-for="(info, index) in response.infos"
                     :key="index"
-                    color="light-blue lighten-5"
-                    tile
-                    border="left"
+                    color="light-blue-lighten-5"
+                    rounded="0"
+                    border="start"
                     class="ml-2"
                   >
                     {{ getMessage(info) }}
@@ -362,7 +358,7 @@
                   </v-alert>
                 </div>
                 <div v-if="correctionsPerformed() && showCorrections">
-                  <div class="overline">Corrected Description</div>
+                  <div class="text-uppercase">Corrected Description</div>
                   <div :class="getCorrectedDescriptionClass()">
                     {{ response.corrected_description }}
                   </div>
@@ -394,16 +390,15 @@
                 errorsEncountered()
               "
               class="pt-10 pr-10 pb-8 pl-10"
-              color="red lighten-5"
+              color="red-lighten-5"
             >
               <div>
                 <v-alert
                   v-for="(error, index) in response.errors"
                   :key="index"
-                  color="red lighten-1"
-                  tile
-                  border="left"
-                  dark
+                  color="red-lighten-1"
+                  rounded="0"
+                  border="start"
                 >
                   <div v-if="syntaxError()">
                     <SyntaxError :error-model="getSyntaxError()" />
@@ -419,161 +414,153 @@
 
         <v-expansion-panels
           v-if="response && get_chromosomal_descriptions()"
-          focusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
-          :value="chromosomal_open"
+          :model-value="chromosomal_open"
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline"
-              >Chromosomal Descriptions</v-expansion-panel-header
-            >
-            <v-expansion-panel-content class="pt-5">
-              <ChromosomalDescriptions
-                v-if="response.normalized_description"
-                :description="response.normalized_description"
-              ></ChromosomalDescriptions>
-            </v-expansion-panel-content>
+            <v-expansion-panel-title class="text-uppercase">Chromosomal Descriptions</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <div class="pt-5">
+                <ChromosomalDescriptions
+                  v-if="response.normalized_description"
+                  :description="response.normalized_description"
+                ></ChromosomalDescriptions>
+              </div>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
         <v-expansion-panels
           v-if="response && (response.rna || response.protein)"
-          focusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
-          :value="consequences_open"
+          :model-value="consequences_open"
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline"
-              >Biological Information Transfer</v-expansion-panel-header
-            >
-            <v-expansion-panel-content class="pt-5"
-              ><BioTransfer :response="response"
-            /></v-expansion-panel-content>
+            <v-expansion-panel-title class="text-uppercase">Biological Information Transfer</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <div class="pt-5">
+                <BioTransfer :response="response" />
+              </div>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
         <v-expansion-panels
           v-if="showTranscripts()"
-          focusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
-          :value="equivalent_open"
+          :model-value="equivalent_open"
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline">{{
-              getTranscriptsPanelTitle()
-            }}</v-expansion-panel-header>
-            <v-expansion-panel-content class="pt-5">
-              <v-sheet
-                v-for="equivalent in getEquivalentDescriptions(
-                  response.equivalent_descriptions,
-                )"
-                :key="equivalent.type"
-              >
-                <div class="overline">{{ equivalent.type }}</div>
+            <v-expansion-panel-title class="text-uppercase">{{ getTranscriptsPanelTitle() }}</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <div class="pt-5">
                 <v-sheet
-                  v-for="(e_d, index) in equivalent.descriptions"
-                  :key="index"
+                  v-for="equivalent in getEquivalentDescriptions(
+                    response.equivalent_descriptions,
+                  )"
+                  :key="equivalent.type"
                 >
-                  <v-hover v-slot="{ hover }">
-                    <v-sheet
-                      :color="hover ? 'grey lighten-3' : ''"
-                      class="pa-2 ma-1"
-                    >
-                      <Description
-                        v-if="
-                          e_d.reference &&
-                          e_d.reference.selector &&
-                          e_d.reference.selector.id
-                        "
-                        :description="e_d.description"
-                        :css_class="'ok-description-link'"
-                        :to_name="'Normalizer'"
-                        :to_params="{
-                          descriptionRouter: e_d.description,
-                        }"
-                        :tag="e_d.tag"
-                        :selector="e_d.reference.selector"
-                      />
-                      <Description
-                        v-else
-                        :description="e_d.description"
-                        :css_class="'ok-description-link'"
-                        :to_name="'Normalizer'"
-                        :to_params="{
-                          descriptionRouter: e_d.description,
-                        }"
-                        :tag="e_d.tag"
-                      />
-                    </v-sheet>
-                  </v-hover>
-                  <v-divider
-                    v-if="index != equivalent.descriptions.length - 1"
-                  ></v-divider>
+                  <div class="text-uppercase">{{ equivalent.type }}</div>
+                  <v-sheet
+                    v-for="(e_d, index) in equivalent.descriptions"
+                    :key="index"
+                  >
+                    <v-hover v-slot="{ isHovering }">
+                      <v-sheet
+                        :color="isHovering ? 'grey-lighten-3' : ''"
+                        class="pa-2 ma-1"
+                      >
+                        <Description
+                          v-if="
+                            e_d.reference &&
+                            e_d.reference.selector &&
+                            e_d.reference.selector.id
+                          "
+                          :description="e_d.description"
+                          :css_class="'ok-description-link'"
+                          :to_name="'Normalizer'"
+                          :to_params="{
+                            descriptionRouter: e_d.description,
+                          }"
+                          :tag="e_d.tag"
+                          :selector="e_d.reference.selector"
+                        />
+                        <Description
+                          v-else
+                          :description="e_d.description"
+                          :css_class="'ok-description-link'"
+                          :to_name="'Normalizer'"
+                          :to_params="{
+                            descriptionRouter: e_d.description,
+                          }"
+                          :tag="e_d.tag"
+                        />
+                      </v-sheet>
+                    </v-hover>
+                    <v-divider
+                      v-if="index != equivalent.descriptions.length - 1"
+                    ></v-divider>
+                  </v-sheet>
                 </v-sheet>
-              </v-sheet>
-            </v-expansion-panel-content>
+              </div>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
         <v-expansion-panels
           v-if="showEquivalentProtein()"
-          focusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
-          :value="equivalent_protein_open"
+          :model-value="equivalent_protein_open"
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline"
-              >Equivalent Description</v-expansion-panel-header
-            >
-            <v-expansion-panel-content class="pt-5">
-              <Description
-                :description="response.equivalent_descriptions.p[0].description"
-                :css_class="'ok-description-link'"
-                :to_name="'Normalizer'"
-                :to_params="{
-                  descriptionRouter:
-                    response.equivalent_descriptions.p[0].description,
-                }"
-              /> </v-expansion-panel-content
-          ></v-expansion-panel>
+            <v-expansion-panel-title class="text-uppercase">Equivalent Description</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <div class="pt-5">
+                <Description
+                  :description="response.equivalent_descriptions.p[0].description"
+                  :css_class="'ok-description-link'"
+                  :to_name="'Normalizer'"
+                  :to_params="{
+                    descriptionRouter:
+                      response.equivalent_descriptions.p[0].description,
+                  }"
+                />
+              </div>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
         </v-expansion-panels>
+
         <v-expansion-panels
           v-if="response && response.back_translated_descriptions"
-          focusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
-          :value="back_translated_open"
+          :model-value="back_translated_open"
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline"
-              >Back Translated Descriptions</v-expansion-panel-header
-            >
-            <v-expansion-panel-content class="pt-5">
-              <div
-                v-for="(
-                  equivalentDescription, index
-                ) in response.back_translated_descriptions"
-                :key="index"
-              >
-                <router-link
-                  class="ok-description-link"
-                  :to="{
-                    name: 'Normalizer',
-                    params: { descriptionRouter: equivalentDescription },
-                  }"
-                  >{{ equivalentDescription }}</router-link
+            <v-expansion-panel-title class="text-uppercase">Back Translated Descriptions</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <div class="pt-5">
+                <div
+                  v-for="(
+                    equivalentDescription, index
+                  ) in response.back_translated_descriptions"
+                  :key="index"
                 >
+                  <router-link
+                    class="ok-description-link"
+                    :to="{
+                      name: 'Normalizer',
+                      params: { descriptionRouter: equivalentDescription },
+                    }"
+                    >{{ equivalentDescription }}</router-link
+                  >
+                </div>
               </div>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
@@ -582,20 +569,16 @@
             response &&
             (response.supremal || response.dot || response.minimal_descriptions)
           "
-          accordionfocusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline"
-              >Internals</v-expansion-panel-header
-            >
-            <v-expansion-panel-content>
+            <v-expansion-panel-title class="text-uppercase">Internals</v-expansion-panel-title>
+            <v-expansion-panel-text>
               <div v-if="response.supremal" class="pl-5">
-                <div class="overline">Supremal variant</div>
+                <div class="text-uppercase">Supremal variant</div>
                 <div class="pl-5 pr-5">
-                  <div class="overline">HGVS</div>
+                  <div class="text-uppercase">HGVS</div>
                   <Description
                     :description="response.supremal.hgvs"
                     :css_class="'ok-description-link'"
@@ -603,7 +586,7 @@
                     :to_params="{ descriptionRouter: response.supremal.hgvs }"
                     :to_query="getParams()"
                   />
-                  <div class="overline">SPDI</div>
+                  <div class="text-uppercase">SPDI</div>
                   <Description
                     :description="response.supremal.spdi"
                     :css_class="'ok-description'"
@@ -615,7 +598,7 @@
                 v-if="response.local_supremal && response.local_supremal.hgvs"
                 class="pl-5"
               >
-                <div class="overline">Local Supremal</div>
+                <div class="text-uppercase">Local Supremal</div>
                 <div class="pl-5 pr-5">
                   <Description
                     :description="response.local_supremal.hgvs"
@@ -633,18 +616,15 @@
                 v-if="response.view_local_supremal"
                 multiple
                 flat
-                focusable
-                hover
-                tile
+                rounded="0"
                 class="mt-5"
               >
                 <v-expansion-panel>
-                  <v-expansion-panel-header
-                    class="overline blue-grey--text text"
-                    >View Local Supremal Variants</v-expansion-panel-header
+                  <template #title
+                    ><span class="text-uppercase text-blue-grey">View Local Supremal Variants</span></template
                   >
-                  <v-expansion-panel-content>
-                    <div class="overline"></div>
+                  <template #text>
+                    <div class="text-uppercase"></div>
                     <ViewVariantsCore
                       :view="response.view_local_supremal"
                       :d_id="'local_supremal'"
@@ -652,7 +632,7 @@
                       :c_s_var="get_c_s_var()"
                       :c_s_seq="get_c_s_seq()"
                     />
-                  </v-expansion-panel-content>
+                  </template>
                 </v-expansion-panel>
               </v-expansion-panels>
 
@@ -660,19 +640,17 @@
                 v-if="response && response.dot"
                 multiple
                 flat
-                focusable
-                hover
-                tile
+                rounded="0"
               >
                 <v-expansion-panel id="dot-graph-container">
-                  <v-expansion-panel-header
-                    class="overline blue-grey--text text"
-                    >Minimal Representations Graph</v-expansion-panel-header
+                  <template #title
+                    ><span class="text-uppercase text-blue-grey">Minimal Representations Graph</span></template
                   >
-
-                  <v-expansion-panel-content class="mt-5">
-                    <DotGraph :dottext="response.dot" />
-                  </v-expansion-panel-content>
+                  <template #text>
+                    <div class="mt-5">
+                      <DotGraph :dottext="response.dot" />
+                    </div>
+                  </template>
                 </v-expansion-panel>
               </v-expansion-panels>
 
@@ -680,20 +658,17 @@
                 v-if="response && response.dot_complement"
                 multiple
                 flat
-                focusable
-                hover
-                tile
+                rounded="0"
               >
                 <v-expansion-panel id="dot-graph-container">
-                  <v-expansion-panel-header
-                    class="overline blue-grey--text text"
-                    >Minimal Representations Graph
-                    Complement</v-expansion-panel-header
+                  <template #title
+                    ><span class="text-uppercase text-blue-grey">Minimal Representations Graph Complement</span></template
                   >
-
-                  <v-expansion-panel-content class="mt-5">
-                    <DotGraph :dottext="response.dot_complement" />
-                  </v-expansion-panel-content>
+                  <template #text>
+                    <div class="mt-5">
+                      <DotGraph :dottext="response.dot_complement" />
+                    </div>
+                  </template>
                 </v-expansion-panel>
               </v-expansion-panels>
 
@@ -701,56 +676,50 @@
                 v-if="response && response.minimal_descriptions"
                 multiple
                 flat
-                focusable
-                hover
-                tile
+                rounded="0"
               >
                 <v-expansion-panel>
-                  <v-expansion-panel-header
-                    class="overline blue-grey--text text"
-                    >{{ minimalTitle() }}</v-expansion-panel-header
+                  <template #title
+                    ><span class="text-uppercase text-blue-grey">{{ minimalTitle() }}</span></template
                   >
-
-                  <v-expansion-panel-content class="pt-5">
-                    <div
-                      v-for="(
-                        minimal_description, index
-                      ) in response.minimal_descriptions"
-                      :key="index"
-                    >
-                      <Description
-                        :description="minimal_description"
-                        :css_class="'ok-description-link'"
-                        :to_name="'Normalizer'"
-                        :to_params="{ descriptionRouter: minimal_description }"
-                        :to_query="getParams()"
-                      />
+                  <template #text>
+                    <div class="pt-5">
+                      <div
+                        v-for="(
+                          minimal_description, index
+                        ) in response.minimal_descriptions"
+                        :key="index"
+                      >
+                        <Description
+                          :description="minimal_description"
+                          :css_class="'ok-description-link'"
+                          :to_name="'Normalizer'"
+                          :to_params="{ descriptionRouter: minimal_description }"
+                          :to_query="getParams()"
+                        />
+                      </div>
                     </div>
-                  </v-expansion-panel-content>
+                  </template>
                 </v-expansion-panel>
               </v-expansion-panels>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
         <v-expansion-panels
           v-if="showReferenceInformation()"
-          focusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline"
-              >Reference Sequence Information</v-expansion-panel-header
-            >
-            <v-expansion-panel-content>
+            <v-expansion-panel-title class="text-uppercase">Reference Sequence Information</v-expansion-panel-title>
+            <v-expansion-panel-text>
               <ReferenceInformation :model="response.corrected_model" />
               <SelectorShort
                 v-if="response && response.selector_short"
                 :selector="response.selector_short"
               />
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
@@ -762,22 +731,18 @@
             response.normalized_model.reference &&
             !['p'].includes(response.normalized_model.coordinate_system)
           "
-          focusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
-          :value="related_open"
+          :model-value="related_open"
         >
-          <v-expansion-panels focusable·hover·class="mt-5·mb-5" tile>
-            <v-expansion-panel>
-              <v-expansion-panel-header class="overline"
-                >Related reference sequences</v-expansion-panel-header
-              >
-              <v-expansion-panel-content class="pt-5">
+          <v-expansion-panel>
+            <v-expansion-panel-title class="text-uppercase">Related reference sequences</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <div class="pt-5">
                 <Related :normalized_response="response" />
-              </v-expansion-panel-content>
-            </v-expansion-panel>
-          </v-expansion-panels>
+              </div>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
         </v-expansion-panels>
 
         <v-expansion-panels
@@ -786,39 +751,37 @@
             response.normalized_description &&
             response.normalized_model
           "
-          focusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline"
-              >View Variants Sequence Overview</v-expansion-panel-header
-            >
-            <v-expansion-panel-content class="pt-2 pb-2">
-              <ViewVariants
-                :description="response.normalized_description"
-                :only_variants="response.only_variants"
-                :sequence="response.sequence"
-                :d_type="'normalized'"
-                :selector="response.selector_short"
-                :c_s_var="get_c_s_var()"
-                :c_s_seq="get_c_s_seq()"
-              />
-            </v-expansion-panel-content>
+            <v-expansion-panel-title class="text-uppercase">View Variants Sequence Overview</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <div class="pt-2 pb-2">
+                <ViewVariants
+                  :description="response.normalized_description"
+                  :only_variants="response.only_variants"
+                  :sequence="response.sequence"
+                  :d_type="'normalized'"
+                  :selector="response.selector_short"
+                  :c_s_var="get_c_s_var()"
+                  :c_s_seq="get_c_s_seq()"
+                />
+              </div>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
-        <v-expansion-panels v-if="response" focusable hover class="mt-10 mb-10">
+        <v-expansion-panels v-if="response" flat class="mt-10 mb-10">
           <v-expansion-panel>
-            <v-expansion-panel-header>Raw Response</v-expansion-panel-header>
-            <v-expansion-panel-content>
+            <template #title>Raw Response</template>
+            <template #text>
               <JsonPretty :summary="response" />
-            </v-expansion-panel-content>
+            </template>
           </v-expansion-panel>
         </v-expansion-panels>
-      </v-flex>
-    </v-layout>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 
@@ -881,7 +844,7 @@ export default {
     chromosomal_open: 1,
     equivalent_open: 1,
     equivalent_protein_open: 0,
-    related_open: 0,
+    related_open: null,
     consequences_open: 1,
     back_translated_open: 1,
     expandedAssemblies: {},
@@ -894,7 +857,7 @@ export default {
   created: function () {
     this.run();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     try {
       this.currentController?.abort();
     } catch (e) {
@@ -1011,7 +974,7 @@ export default {
         this.inputDescription = this.inputDescriptionTextBox;
         if (this.isNormalized()) {
           this.$nextTick(() => {
-            this.$vuetify.goTo(this.$refs.successAlert, this.options);
+            this.$refs.successAlert.$el.scrollIntoView({ behavior: 'smooth' });
           });
           this.openPanels();
         }
@@ -1479,7 +1442,6 @@ export default {
       // Basic validation:
       // - first part (sequence) should not be empty
       // - second part (position) should be a number
-
       if (!input || typeof input !== "string") {
         return false;
       }

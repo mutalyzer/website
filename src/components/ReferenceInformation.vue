@@ -18,33 +18,30 @@
         tile
       >
         <v-expansion-panel v-if="record">
-          <v-expansion-panel-header class="overline blue-grey--text text"
-            >Reference ID: {{ record.id }}</v-expansion-panel-header
+          <v-expansion-panel-title class="text-uppercase text-blue-grey"
+            >Reference ID: {{ record.id }}</v-expansion-panel-title
           >
-          <v-expansion-panel-content>
-            <v-list shaped>
+          <v-expansion-panel-text>
+            <v-list>
               <v-list-item
                 v-for="(detail, index) in record.details"
                 :key="index"
               >
-                <v-list-item-title color="blue">{{
-                  detail.name
-                }}</v-list-item-title>
+                <v-list-item-title>{{ detail.name }}</v-list-item-title>
                 <v-list-item-subtitle class="text-right">{{
                   detail.value
                 }}</v-list-item-subtitle>
               </v-list-item>
             </v-list>
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
 
         <v-expansion-panel v-if="gene">
-          <v-expansion-panel-header
-            class="overline blue-grey--text text--lighten-2"
+          <v-expansion-panel-title class="text-uppercase text-blue-grey-lighten-2"
             >selected transcript gene name:
-            {{ gene.id }}</v-expansion-panel-header
+            {{ gene.id }}</v-expansion-panel-title
           >
-          <v-expansion-panel-content>
+          <v-expansion-panel-text>
             <v-list>
               <v-list-item v-for="(detail, index) in gene.details" :key="index">
                 <v-list-item-title>{{ detail.name }}</v-list-item-title>
@@ -53,15 +50,15 @@
                 }}</v-list-item-subtitle>
               </v-list-item>
             </v-list>
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
 
         <v-expansion-panel v-if="selector">
-          <v-expansion-panel-header class="overline blue-grey--text text"
-            >Selected transcript ID: {{ selector.id }}</v-expansion-panel-header
+          <v-expansion-panel-title class="text-uppercase text-blue-grey"
+            >Selected transcript ID: {{ selector.id }}</v-expansion-panel-title
           >
-          <v-expansion-panel-content>
-            <v-list shaped>
+          <v-expansion-panel-text>
+            <v-list>
               <v-list-item
                 v-for="(detail, index) in selector.details"
                 :key="index"
@@ -72,7 +69,7 @@
                 }}</v-list-item-subtitle>
               </v-list-item>
             </v-list>
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
 
@@ -84,10 +81,10 @@
         class="mt-10 mb-10"
       >
         <v-expansion-panel>
-          <v-expansion-panel-header>View as a tree</v-expansion-panel-header>
-          <v-expansion-panel-content>
+          <v-expansion-panel-title>View as a tree</v-expansion-panel-title>
+          <v-expansion-panel-text>
             <JsonPretty :summary="reference_model" />
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
     </div>

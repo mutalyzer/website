@@ -5,6 +5,9 @@ import { createVuetify } from "vuetify";
 export default createVuetify({
   icons: {
     defaultSet: "mdi",
+    aliases: {
+      error: "mdi-alert",
+    },
   },
   defaults: {
     VTextField: {
@@ -16,11 +19,13 @@ export default createVuetify({
       light: {
         colors: {
           primary: "#1976D2",
+          error: "#EF5350",
         },
       },
       dark: {
         colors: {
           primary: "#1976D2",
+          error: "#EF5350",
         },
       },
     },

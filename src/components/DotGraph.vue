@@ -6,14 +6,16 @@
     <v-btn v-if="!tooComplex()" icon color="primary" @click="resetGraph">
       <v-icon>mdi-arrow-expand-all</v-icon>
     </v-btn>
-    <v-alert v-if="tooComplex()" dense outlined type="error">
+    <v-alert v-if="tooComplex()" density="compact" variant="outlined" type="error">
       {{ dottext.replace("//", "").trim() }}
     </v-alert>
     <div v-if="!tooComplex()" id="dot-graph" class="graph-container"></div>
   </div>
 </template>
+
 <script>
 import { graphviz } from "d3-graphviz";
+
 export default {
   name: "DotGraph",
   props: {
@@ -27,7 +29,7 @@ export default {
     this.drawGraph();
     window.addEventListener("resize", this.handleResize);
   },
-  beforeDestroy: function () {
+  beforeUnmount() {
     window.removeEventListener("resize", this.handleResize);
   },
   methods: {
@@ -95,6 +97,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .graph-container {
   width: 100%;
@@ -107,7 +110,7 @@ export default {
   overflow: auto;
 }
 
-.graph-container ::v-deep svg {
+.graph-container :deep(svg) {
   max-width: 100%;
   height: auto !important;
   width: auto !important;

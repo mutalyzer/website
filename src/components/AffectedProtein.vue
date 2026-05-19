@@ -4,18 +4,18 @@
       <!-- Reference Sequence -->
       <div v-if="protein.reference" class="sequence-section">
         <div class="sequence-header">
-          <span class="overline">AFFECTED PROTEIN REFERENCE SEQUENCE</span>
-          <v-tooltip bottom>
-            <template #activator="{ on, attrs }">
+          <span class="text-uppercase">AFFECTED PROTEIN REFERENCE SEQUENCE</span>
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
               <v-btn
-                v-clipboard="protein.reference"
-                v-bind="attrs"
+                v-bind="props"
                 icon
-                small
+                variant="plain"
+                size="small"
                 class="copy-btn"
-                v-on="on"
+                @click="copyToClipboard(protein.reference)"
               >
-                <v-icon small>mdi-content-copy</v-icon>
+                <v-icon size="small">mdi-content-copy</v-icon>
               </v-btn>
             </template>
             <span>Copy the reference protein sequence</span>
@@ -50,18 +50,18 @@
       <!-- Predicted Sequence -->
       <div v-if="protein.predicted" class="sequence-section">
         <div class="sequence-header">
-          <span class="overline">AFFECTED PROTEIN PREDICTED SEQUENCE</span>
-          <v-tooltip bottom>
-            <template #activator="{ on, attrs }">
+          <span class="text-uppercase">AFFECTED PROTEIN PREDICTED SEQUENCE</span>
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
               <v-btn
-                v-clipboard="protein.predicted"
-                v-bind="attrs"
+                v-bind="props"
                 icon
-                small
+                variant="plain"
+                size="small"
                 class="copy-btn"
-                v-on="on"
+                @click="copyToClipboard(protein.predicted)"
               >
-                <v-icon small>mdi-content-copy</v-icon>
+                <v-icon size="small">mdi-content-copy</v-icon>
               </v-btn>
             </template>
             <span>Copy the predicted protein sequence</span>
@@ -206,6 +206,10 @@ export default {
   },
 
   methods: {
+    copyToClipboard(text) {
+      navigator.clipboard.writeText(text);
+    },
+
     aminoAcidClasses: function (aminoAcid, source) {
       var isHovered =
         source === "reference"

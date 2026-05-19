@@ -39,19 +39,18 @@
             :key="'s' + s_i"
             :ref="get_html_id(get_position(v, s_i, 'sequence'))"
           >
-            <v-list-item-action class="ma-0 pa-0" style="min-width: unset">
-              <v-tooltip top>
-                <template #activator="{ on: onTooltip }">
-                  <span
-                    :class="get_seq_class(v, s_i, 'sequence')"
-                    v-on="{ ...onTooltip }"
-                    >{{ s }}</span
-                  ></template
-                ><span
-                  >{{ get_position_tooltip(get_position(v, s_i, "sequence")) }}
-                </span>
-              </v-tooltip>
-            </v-list-item-action>
+            <v-tooltip location="top">
+              <template #activator="{ props }">
+                <span
+                  :class="get_seq_class(v, s_i, 'sequence')"
+                  v-bind="props"
+                  >{{ s }}</span
+                >
+              </template>
+              <span
+                >{{ get_position_tooltip(get_position(v, s_i, "sequence")) }}
+              </span>
+            </v-tooltip>
           </span>
         </div>
         <!-- outside non sequence-->
@@ -63,14 +62,15 @@
             :key="'l' + s_i"
             :ref="get_html_id(get_position(v, s_i, 'sequence'))"
           >
-            <v-tooltip top>
-              <template #activator="{ on: onTooltip }">
+            <v-tooltip location="top">
+              <template #activator="{ props }">
                 <span
                   :class="get_seq_class(v, s_i, 'left')"
-                  v-on="{ ...onTooltip }"
+                  v-bind="props"
                   >{{ s }}</span
-                ></template
-              ><span>{{
+                >
+              </template>
+              <span>{{
                 get_position_tooltip(get_position(v, s_i, "left"))
               }}</span>
             </v-tooltip>
@@ -80,16 +80,15 @@
             :id="get_html_id(get_position_other(v, null, 'other'))"
             class="seq"
           >
-            <v-tooltip top>
-              <template #activator="{ on, attrs }">
+            <v-tooltip location="top">
+              <template #activator="{ props }">
                 <span
                   :ref="get_html_id(get_position_other(v, null, 'other'))"
                   class="seq-elem"
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                   >...</span
-                ></template
-              >
+                >
+              </template>
               <span
                 >other
                 {{ get_position_other_tooltip(v, null, "other") }} bases</span
@@ -102,19 +101,18 @@
             :id="get_html_id(get_position(v, s_i, 'right'))"
             :key="'r' + s_i"
           >
-            <v-list-item-action class="ma-0 pa-0" style="min-width: unset">
-              <v-tooltip top>
-                <template #activator="{ on: onTooltip }">
-                  <span
-                    :class="get_seq_class(v, s_i, 'right')"
-                    v-on="{ ...onTooltip }"
-                    >{{ s }}</span
-                  ></template
-                ><span>{{
-                  get_position_tooltip(get_position(v, s_i, "right"))
-                }}</span>
-              </v-tooltip>
-            </v-list-item-action>
+            <v-tooltip location="top">
+              <template #activator="{ props }">
+                <span
+                  :class="get_seq_class(v, s_i, 'right')"
+                  v-bind="props"
+                  >{{ s }}</span
+                >
+              </template>
+              <span>{{
+                get_position_tooltip(get_position(v, s_i, "right"))
+              }}</span>
+            </v-tooltip>
           </span>
         </div>
         <!-- variant: deleted & inserted -->
@@ -149,12 +147,12 @@
                 :ref="get_html_id(get_position(v, s_i, 'sequence'))"
                 class="seq-elem"
               >
-                <v-tooltip top>
-                  <template #activator="{ on, attrs }">
-                    <span v-bind="attrs" v-on="on">
+                <v-tooltip location="top">
+                  <template #activator="{ props }">
+                    <span v-bind="props">
                       <span>{{ s }}</span></span
-                    ></template
-                  >
+                    >
+                  </template>
                   <span>{{
                     get_position_tooltip(get_position(v, s_i, "sequence"))
                   }}</span>
@@ -171,12 +169,12 @@
                 :ref="get_html_id(get_position(v, s_i, 'left'))"
                 class="seq-elem"
               >
-                <v-tooltip top>
-                  <template #activator="{ on, attrs }">
-                    <span v-bind="attrs" v-on="on">
+                <v-tooltip location="top">
+                  <template #activator="{ props }">
+                    <span v-bind="props">
                       <span>{{ s }}</span></span
-                    ></template
-                  >
+                    >
+                  </template>
                   <span>{{
                     get_position_tooltip(get_position(v, s_i, "left"))
                   }}</span>
@@ -189,17 +187,16 @@
               :id="get_html_id(get_position_other(v, null, 'other-deleted'))"
               class="seqdel"
             >
-              <v-tooltip top>
-                <template #activator="{ on, attrs }">
+              <v-tooltip location="top">
+                <template #activator="{ props }">
                   <span
                     :ref="'seq-' + get_position_other(v, null, 'other-deleted')"
                     class="seq-elem"
-                    v-bind="attrs"
-                    v-on="on"
+                    v-bind="props"
                   >
                     <span>...</span></span
-                  ></template
-                >
+                  >
+                </template>
                 <span
                   >other
                   {{ get_position_other_tooltip(v, null, "other-deleted") }}
@@ -216,12 +213,12 @@
                 :ref="get_html_id(get_position(v, s_i, 'right-deleted'))"
                 class="seq-elem"
               >
-                <v-tooltip top>
-                  <template #activator="{ on, attrs }">
-                    <span v-bind="attrs" v-on="on">
+                <v-tooltip location="top">
+                  <template #activator="{ props }">
+                    <span v-bind="props">
                       <span>{{ s }}</span></span
-                    ></template
-                  >
+                    >
+                  </template>
                   <span>{{
                     get_position_tooltip(get_position(v, s_i, "right-deleted"))
                   }}</span>
@@ -253,12 +250,12 @@
             </div>
             <!-- inserted middle dots-->
             <div v-if="v.inserted && v.inserted.right" class="seqins">
-              <v-tooltip top>
-                <template #activator="{ on, attrs }">
-                  <span class="seq-elem" v-bind="attrs" v-on="on">
+              <v-tooltip location="top">
+                <template #activator="{ props }">
+                  <span class="seq-elem" v-bind="props">
                     <span>...</span></span
-                  ></template
-                >
+                  >
+                </template>
                 <span
                   >other
                   {{ get_position_other_tooltip(v, null, "other-inserted") }}
@@ -289,12 +286,12 @@
                 :key="'ds' + s_i"
                 class="seq-elem"
               >
-                <v-tooltip top>
-                  <template #activator="{ on, attrs }">
-                    <span v-bind="attrs" v-on="on">
+                <v-tooltip location="top">
+                  <template #activator="{ props }">
+                    <span v-bind="props">
                       <span>{{ s }}</span></span
-                    ></template
-                  >
+                    >
+                  </template>
                   <span>{{
                     get_position_tooltip(get_position(v, s_i, "sequence"))
                   }}</span>
@@ -309,12 +306,12 @@
                 :key="s_i"
                 class="seq-elem"
               >
-                <v-tooltip top>
-                  <template #activator="{ on, attrs }">
-                    <span v-bind="attrs" v-on="on">
+                <v-tooltip location="top">
+                  <template #activator="{ props }">
+                    <span v-bind="props">
                       <span>{{ s }}</span></span
-                    ></template
-                  >
+                    >
+                  </template>
                   <span>{{
                     get_position_tooltip(get_position(v, s_i, "left"))
                   }}</span>
@@ -327,12 +324,12 @@
               :id="get_html_id(get_position_other(v, null, 'other-deleted'))"
               class="seqdelequal"
             >
-              <v-tooltip top>
-                <template #activator="{ on, attrs }">
-                  <span class="seq-elem" v-bind="attrs" v-on="on">
+              <v-tooltip location="top">
+                <template #activator="{ props }">
+                  <span class="seq-elem" v-bind="props">
                     <span>...</span></span
-                  ></template
-                >
+                  >
+                </template>
                 <span
                   >other
                   {{ get_position_other_tooltip(v, null, "other-deleted") }}
@@ -348,12 +345,12 @@
                 :key="s_i"
                 class="seq-elem"
               >
-                <v-tooltip bottom>
-                  <template #activator="{ on, attrs }">
-                    <span v-bind="attrs" v-on="on">
+                <v-tooltip location="bottom">
+                  <template #activator="{ props }">
+                    <span v-bind="props">
                       <span>{{ s }}</span></span
-                    ></template
-                  >
+                    >
+                  </template>
                   <span>{{
                     get_position_tooltip(get_position(v, s_i, "right-deleted"))
                   }}</span>
@@ -371,10 +368,10 @@
           :key="f_i"
           style="display: inline"
         >
-          <v-tooltip bottom>
-            <template #activator="{ on, attrs }">
-              <div v-bind="attrs" :style="f.style" v-on="on"></div
-            ></template>
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
+              <div v-bind="props" :style="f.style"></div>
+            </template>
             <span> {{ get_feature_tooltip(f) }}</span>
           </v-tooltip>
         </div>
@@ -757,7 +754,6 @@ export default {
         } else {
           let previous_exon = features.slice(-1)[0];
 
-          // ------------------------------
           if (previous_exon.type == "multiple_exons") {
             if (
               previous_exon.end_seq == exon.start_seq &&
@@ -773,7 +769,6 @@ export default {
                 f_intron.start_seq,
                 f_intron.end_seq,
               );
-              // width_intron -= this.get_dotted_extra(f_intron.start_seq);
               f_intron.style += "width: " + width_intron + "px;";
               features.push(f_intron);
               features.push(this._exon(exon, i));
@@ -783,7 +778,6 @@ export default {
             ) {
               features.push(this._exon(exon, i));
             }
-            // ------------------------------
           } else {
             if (
               previous_exon.end_seq == exon.start_seq &&
@@ -840,7 +834,6 @@ export default {
               }
             }
           }
-          // ------------------------------
         }
       }
       return features;
@@ -1010,7 +1003,7 @@ export default {
   margin-top: 5px;
   margin-left: 5px;
   padding: 5px;
-  background-color: var(--grey-lighten-5);
+  background-color: #fafafa;
 }
 
 .variant {
@@ -1018,24 +1011,24 @@ export default {
   margin-top: 15px;
   padding: 5px;
   word-break: break-all;
-  background-color: var(--blue-grey-lighten-5);
+  background-color: #eceff1;
 }
 
 .variant-s {
   font-family: monospace;
   padding: 5px;
-  background-color: var(--blue-grey-lighten-5);
+  background-color: #eceff1;
 }
 
 .variant-s-hover {
   font-family: monospace;
   padding: 5px;
-  background-color: var(--blue-grey-lighten-4);
+  background-color: #cfd8dc;
   cursor: pointer;
 }
 
 .seq-variant {
-  background-color: var(--blue-grey-lighten-3);
+  background-color: #b0bec5;
   display: inline-block;
   vertical-align: middle;
   text-align: center;
@@ -1045,7 +1038,7 @@ export default {
 }
 
 .seq-variant-hover {
-  background-color: var(--blue-grey-lighten-4);
+  background-color: #cfd8dc;
   display: inline-block;
   vertical-align: middle;
   text-align: center;
@@ -1054,10 +1047,10 @@ export default {
   font-family: monospace;
 }
 .seq-variant-influence {
-  background-color: var(--blue-grey-lighten-3);
+  background-color: #b0bec5;
   border-style: solid;
   border-width: 4px;
-  border-color: var(--blue-grey-lighten-5);
+  border-color: #eceff1;
   display: inline-block;
   vertical-align: middle;
   text-align: center;
@@ -1067,10 +1060,10 @@ export default {
 }
 
 .seq-variant-hover-influence {
-  background-color: var(--blue-grey-lighten-4);
+  background-color: #cfd8dc;
   border-style: solid;
   border-width: 4px;
-  border-color: var(--blue-grey-lighten-5);
+  border-color: #eceff1;
   display: inline-block;
   vertical-align: middle;
   text-align: center;
@@ -1078,8 +1071,6 @@ export default {
   margin: 0 auto;
   font-family: monospace;
 }
-
-/* .blk{} */
 
 .seq {
   display: inline-block;
@@ -1103,7 +1094,7 @@ export default {
 
 .seq-elem-influence {
   padding: 5px;
-  background-color: var(--blue-grey-lighten-5);
+  background-color: #eceff1;
   text-align: center;
 }
 

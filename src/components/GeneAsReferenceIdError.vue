@@ -1,5 +1,5 @@
 <template>
-  <v-sheet class="pt-10 pr-10 pb-8 pl-10" color="orange lighten-5">
+  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="orange-lighten-5">
     <div>
       <p>
         Reference
@@ -20,7 +20,7 @@
         <v-sheet
           v-for="assembly_id in getOrderedAssemblies(error.options)"
           :key="assembly_id"
-          outlined
+          border
           class="pa-4 my-4"
         >
           <div class="text-subtitle-1 font-weight-medium mb-2">
@@ -43,16 +43,18 @@
               getHiddenCount(error.options[assembly_id], assembly_id) > 0 ||
               expandedAssemblies[assembly_id]
             "
-            text
-            small
+            variant="text"
+            size="small"
             color="primary"
             class="text-uppercase mt-2"
+            :append-icon="
+              expandedAssemblies[assembly_id]
+                ? 'mdi-chevron-up'
+                : 'mdi-chevron-down'
+            "
             @click="
-              $set(
-                expandedAssemblies,
-                assembly_id,
-                !expandedAssemblies[assembly_id],
-              )
+              expandedAssemblies[assembly_id] =
+                !expandedAssemblies[assembly_id]
             "
           >
             {{
@@ -60,11 +62,6 @@
                 ? "Show less"
                 : `Show ${getHiddenCount(error.options[assembly_id], assembly_id)} more`
             }}
-            <v-icon right small>{{
-              expandedAssemblies[assembly_id]
-                ? "mdi-chevron-up"
-                : "mdi-chevron-down"
-            }}</v-icon>
           </v-btn>
         </v-sheet>
       </div>

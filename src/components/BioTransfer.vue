@@ -19,7 +19,7 @@
           <div class="body">
             <!-- Genomic Description -->
             <div v-if="hasGenomicDescription" class="item">
-              <div class="overline">Genomic Description</div>
+              <div class="text-uppercase">Genomic Description</div>
               <Description
                 :description="response.equivalent_descriptions.g[0].description"
                 css_class="ok-description-link"
@@ -35,29 +35,27 @@
             <div v-if="shouldShowCodingDescription" class="item">
               <v-row align="center" no-gutters>
                 <v-col>
-                  <div class="overline mb-0">
+                  <div class="text-uppercase mb-0">
                     {{ transcriptDescriptionTitle }}
                   </div>
                   <div
                     v-if="geneInfo"
-                    class="text-caption grey--text text--darken-1 mt-1"
+                    class="text-caption text-grey-darken-1 mt-1"
                   >
                     {{ geneInfo }}
                   </div>
                 </v-col>
                 <v-col v-if="hasStructureData" cols="auto">
                   <v-btn
-                    text
-                    x-small
-                    color="blue darken-1"
+                    variant="text"
+                    size="x-small"
+                    color="blue-darken-1"
+                    :append-icon="
+                      showStructure ? 'mdi-chevron-up' : 'mdi-chevron-down'
+                    "
                     @click="showStructure = !showStructure"
                   >
                     Transcript Details
-                    <v-icon x-small right>
-                      {{
-                        showStructure ? "mdi-chevron-up" : "mdi-chevron-down"
-                      }}
-                    </v-icon>
                   </v-btn>
                 </v-col>
               </v-row>
@@ -79,9 +77,9 @@
               <v-expand-transition>
                 <div
                   v-if="showStructure && hasStructureData"
-                  class="mt-3 hidden-md-and-up"
+                  class="mt-3 d-sm-none"
                 >
-                  <v-card color="grey lighten-5" flat>
+                  <v-card color="grey-lighten-5" flat>
                     <v-card-text class="pa-3">
                       <TranscriptDetails
                         :selector-short="response.selector_short"
@@ -106,7 +104,7 @@
           </div>
           <div class="body">
             <div v-if="rnaDescription" class="item">
-              <div class="overline">{{ rnaDescriptionTitle }}</div>
+              <div class="text-uppercase">{{ rnaDescriptionTitle }}</div>
               <Description
                 :description="rnaDescription"
                 css_class="ok-description-link"
@@ -116,14 +114,13 @@
             </div>
 
             <div v-if="response.rna && response.rna.errors" class="item">
-              <div class="overline">Predictions</div>
+              <div class="text-uppercase">Predictions</div>
               <v-alert
                 v-for="(error, index) in response.rna.errors"
                 :key="index"
-                color="red lighten-1"
-                tile
-                border="left"
-                dark
+                color="red-lighten-1"
+                rounded="0"
+                border="start"
                 class="mb-2"
               >
                 {{ getMessage(error) }}
@@ -136,9 +133,9 @@
       <!-- Transcript Details - Desktop (Right Panel) -->
       <div
         v-if="hasStructureData && showStructure"
-        class="side-panel hidden-sm-and-down"
+        class="side-panel d-none d-sm-block"
       >
-        <v-card color="grey lighten-5" flat tile>
+        <v-card color="grey-lighten-5" flat rounded="0">
           <v-card-text class="pa-3">
             <TranscriptDetails
               :selector-short="response.selector_short"
@@ -158,21 +155,19 @@
         <div class="item">
           <v-row align="center" no-gutters>
             <v-col>
-              <div class="overline">Predicted Protein Description</div>
+              <div class="text-uppercase">Predicted Protein Description</div>
             </v-col>
             <v-col v-if="hasProteinSequences" cols="auto">
               <v-btn
-                text
-                x-small
-                color="blue darken-1"
+                variant="text"
+                size="x-small"
+                color="blue-darken-1"
+                :append-icon="
+                  showProteinSequences ? 'mdi-chevron-up' : 'mdi-chevron-down'
+                "
                 @click="showProteinSequences = !showProteinSequences"
               >
                 Protein Sequences
-                <v-icon x-small right>
-                  {{
-                    showProteinSequences ? "mdi-chevron-up" : "mdi-chevron-down"
-                  }}
-                </v-icon>
               </v-btn>
             </v-col>
           </v-row>
@@ -447,20 +442,4 @@ export default {
   margin-right: -16px;
 }
 
-@media (max-width: 960px) {
-  .main.has-side-panel {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .side-panel {
-    flex: 1;
-    max-width: 100%;
-    margin-top: 16px;
-  }
-
-  .description-panel {
-    margin-right: 0;
-  }
-}
 </style>

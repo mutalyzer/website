@@ -6,7 +6,7 @@
       :class="index > 0 ? 'mt-5' : ''"
     >
       <v-divider v-if="index > 0" class="mb-4"></v-divider>
-      <span class="overline">{{ assemblyNames[assembly_i] }}</span>
+      <span class="text-uppercase">{{ assemblyNames[assembly_i] }}</span>
       <v-progress-linear
         v-if="progress[assembly_i]"
         indeterminate
@@ -20,25 +20,22 @@
         "
         multiple
         flat
-        tile
+        rounded="0"
       >
         <v-expansion-panel
           v-if="responses[assembly_i].ref_seq_differences"
-          class="my-2"
+          style="background: #b3e5fc; border-radius: 0"
         >
-          <v-expansion-panel-header
-            class="overline blue--text text"
-            style="background: #e1f5fe"
-            disable-icon-rotate
-            >There are differences between the mapped sequences
-            <template #actions>
-              <v-icon color="info"> mdi-alert-circle </v-icon>
-            </template>
-          </v-expansion-panel-header>
-          <v-expansion-panel-content style="background: #e1f5fe">
-            <span class="overline grey--text text"
-              >Reference Sequences Description</span
-            >
+          <v-expansion-panel-title
+            class="text-uppercase text-blue"
+            style="background: #b3e5fc; min-height: 0; padding: 4px 16px"
+            expand-icon="mdi-alert-circle"
+            collapse-icon="mdi-alert-circle"
+          >
+            There are differences between the mapped sequences
+          </v-expansion-panel-title>
+          <v-expansion-panel-text style="background: #e1f5fe">
+            <span class="text-uppercase text-grey">Reference Sequences Description</span>
             <Description
               v-if="responses[assembly_i].reference_sequences_description"
               :description="
@@ -52,9 +49,7 @@
               }"
               :tag="responses[assembly_i].tag"
             />
-            <span class="overline grey--text text"
-              >Unfiltered Mapped Description</span
-            >
+            <span class="text-uppercase text-grey">Unfiltered Mapped Description</span>
             <Description
               v-if="responses[assembly_i].unfiltered_mapped_description"
               :description="responses[assembly_i].unfiltered_mapped_description"
@@ -66,7 +61,7 @@
               }"
               :tag="responses[assembly_i].tag"
             />
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
       <Description
@@ -100,40 +95,40 @@
         v-if="errors[assembly_i] && errors[assembly_i].errors"
         multiple
         flat
-        tile
+        rounded="0"
       >
-        <v-expansion-panel class="my-2">
-          <v-expansion-panel-header class="overline red--text text"
-            >Unsuccessful mapping
-            <template #actions>
-              <v-icon color="error"> mdi-alert-circle </v-icon>
-            </template>
-          </v-expansion-panel-header>
-          <v-expansion-panel-content>
+        <v-expansion-panel>
+          <v-expansion-panel-title
+            class="text-uppercase text-red"
+            expand-icon="mdi-alert-circle"
+            collapse-icon="mdi-alert-circle"
+          >
+            Unsuccessful mapping
+          </v-expansion-panel-title>
+          <v-expansion-panel-text>
             <v-alert
               v-for="(error, index_errors) in errors[assembly_i].errors"
               :key="index_errors"
-              color="red lighten-1"
-              tile
-              border="left"
-              dark
+              color="red-lighten-1"
+              rounded="0"
+              border="start"
               class="mt-5"
             >
               <div>
                 {{ getMessage(error) }}
               </div>
             </v-alert>
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
       <v-alert
         v-if="connectionErrors[assembly_i]"
         prominent
         type="error"
-        tile
+        rounded="0"
         elevation="2"
         icon="mdi-network-off-outline"
-        color="grey darken-4"
+        color="grey-darken-4"
       >
         <v-row align="center">
           <v-col class="grow">
@@ -145,14 +140,14 @@
     <v-divider v-if="showT2TButton" class="mt-5 mb-4"></v-divider>
     <v-btn
       v-if="showT2TButton"
-      text
-      small
+      variant="text"
+      size="small"
       color="primary"
       class="text-uppercase"
       @click="enableT2T"
     >
       Include T2T-CHM13
-      <v-icon right small>mdi-chevron-down</v-icon>
+      <v-icon end size="small">mdi-chevron-down</v-icon>
     </v-btn>
   </div>
 </template>
@@ -305,3 +300,4 @@ export default {
 </script>
 
 <style scoped src="../assets/main.css"></style>
+

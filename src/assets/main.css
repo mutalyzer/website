@@ -310,7 +310,7 @@ li {
   line-height: 2rem;
 }
 
-.v-expansion-panel-text .text-uppercase {
+.v-expansion-panel-text span.text-uppercase {
   font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0.1666666667em;
@@ -324,6 +324,13 @@ li {
   background-color: var(--grey-lighten-2);
 }
 
+code {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 3px;
+  font-size: 85%;
+  padding: 0.2em 0.4em;
+}
+
 .v-expansion-panel-text__wrapper {
-  padding-top: 16px;
+  padding-top: 4px;
 }

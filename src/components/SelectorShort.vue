@@ -1,38 +1,33 @@
 <template>
   <div>
-    <v-expansion-panels v-model="panel" multiple flat class="mb-5" tile>
+    <v-expansion-panels v-model="panel" multiple flat class="mb-5" rounded="0">
       <v-expansion-panel>
-        <v-expansion-panel-header
-          class="overline blue-grey--text text--lighten-2"
-          value="true"
-        >
+        <v-expansion-panel-title class="text-uppercase text-blue-grey-lighten-2">
           Exon positions
-        </v-expansion-panel-header>
-        <v-expansion-panel-content class="pt-5">
+        </v-expansion-panel-title>
+        <v-expansion-panel-text class="pt-5">
           <v-data-table
-            dense
+            density="compact"
             :items-per-page="5"
             :headers="exon_headers"
             :items="exon_values"
           ></v-data-table>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
 
       <v-expansion-panel v-if="cds_values">
-        <v-expansion-panel-header
-          class="overline blue-grey--text text--lighten-2"
-        >
+        <v-expansion-panel-title class="text-uppercase text-blue-grey-lighten-2">
           CDS positions
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-data-table
-            dense
+            density="compact"
             :items-per-page="5"
             :headers="cds_headers"
             :items="cds_values"
             :hide-default-footer="true"
           ></v-data-table>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>
   </div>
@@ -87,7 +82,6 @@ export default {
           });
         }
       }
-
       this.exon_values = output;
     },
     getCdsValues() {
@@ -100,7 +94,6 @@ export default {
           c_e: this.selector.cds.c[0][1],
         });
       }
-
       if (output.length > 0) {
         this.cds_values = output;
       }
@@ -110,28 +103,21 @@ export default {
       if (this.selector.exon.c) {
         output.push(
           ...[
-            {
-              text: "Number",
-              value: "name",
-              sortable: false,
-            },
-            { text: "Start (g.)", value: "g_s" },
-            { text: "End (g.)", value: "g_e" },
-            { text: "Start (c.)", value: "c_s", sortable: false },
-            { text: "End (c.)", value: "c_e", sortable: false },
+            { title: "Number", key: "name", sortable: false },
+            { title: "Start (g.)", key: "g_s" },
+            { title: "End (g.)", key: "g_e" },
+            { title: "Start (c.)", key: "c_s", sortable: false },
+            { title: "End (c.)", key: "c_e", sortable: false },
           ],
         );
       } else if (this.selector.exon.n) {
         output.push(
           ...[
-            {
-              text: "Number",
-              value: "name",
-            },
-            { text: "Start (g.)", value: "g_s" },
-            { text: "End (g.)", value: "g_e" },
-            { text: "Start (n.)", value: "n_s" },
-            { text: "End (n.)", value: "n_e" },
+            { title: "Number", key: "name" },
+            { title: "Start (g.)", key: "g_s" },
+            { title: "End (g.)", key: "g_e" },
+            { title: "Start (n.)", key: "n_s" },
+            { title: "End (n.)", key: "n_e" },
           ],
         );
       }
@@ -142,10 +128,10 @@ export default {
       if (this.selector.exon.c) {
         output.push(
           ...[
-            { text: "Start (g.)", value: "g_s", sortable: false },
-            { text: "End (g.)", value: "g_e", sortable: false },
-            { text: "Start (c.)", value: "c_s", sortable: false },
-            { text: "End (c.)", value: "c_e", sortable: false },
+            { title: "Start (g.)", key: "g_s", sortable: false },
+            { title: "End (g.)", key: "g_e", sortable: false },
+            { title: "Start (c.)", key: "c_s", sortable: false },
+            { title: "End (c.)", key: "c_e", sortable: false },
           ],
         );
       }

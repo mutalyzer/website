@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="overline">{{ error.details }}</div>
+    <div class="text-uppercase">{{ error.details }}</div>
     <div>
       <span v-if="error.correct.view" class="correct">{{
         error.correct.view
@@ -13,7 +13,7 @@
       }}</span>
     </div>
     <div>
-      <div class="overline mt-2">Expecting:</div>
+      <div class="text-uppercase mt-2">Expecting:</div>
     </div>
     <div v-for="(expecting, index) in error.erroneus.expecting" :key="index">
       <div class="expecting">{{ expecting }}</div>

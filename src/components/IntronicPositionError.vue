@@ -1,5 +1,5 @@
 <template>
-  <v-sheet class="pt-10 pr-10 pb-8 pl-10" color="orange lighten-5">
+  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="orange-lighten-5">
     <div>
       <p>
         Intronic
@@ -8,44 +8,40 @@
         identified:
       </p>
 
-      <v-list dense class="orange lighten-5 py-0">
+      <v-list density="compact" bg-color="orange-lighten-5" class="py-0">
         <v-list-item
           v-for="(positions, ref_id) in error.positions"
           :key="ref_id"
           class="align-start px-0"
         >
-          <v-list-item-icon class="mt-1 mr-2" style="min-width: 20px">
-            <v-icon small>mdi-circle-small</v-icon>
-          </v-list-item-icon>
-          <v-list-item-content class="py-1">
-            <v-list-item-title
-              class="text-body-2 font-weight-regular"
-              style="white-space: normal"
-            >
-              <span v-if="positions.length === 1">
-                The position <code>{{ positions[0] }}</code> is intronic and
-                cannot be interpreted with the transcript reference sequence
-                <code>{{ ref_id }}</code
-                >, which does not include intronic regions.
-              </span>
-              <span v-else-if="positions.length === 2">
-                The positions <code>{{ positions[0] }}</code> and
-                <code>{{ positions[1] }}</code> are intronic and cannot be
-                interpreted with the transcript reference sequence
-                <code>{{ ref_id }}</code
-                >, which does not include intronic regions.
-              </span>
-              <span v-else>
-                The positions
-                <code>{{ positions.slice(0, -1).join(", ") }}</code>
-                and
-                <code>{{ positions[positions.length - 1] }}</code> are intronic
-                and cannot be interpreted with the transcript reference sequence
-                <code>{{ ref_id }}</code
-                >, which does not include intronic regions.
-              </span>
-            </v-list-item-title>
-          </v-list-item-content>
+          <v-list-item-title
+            class="text-body-2 font-weight-regular d-flex align-start"
+            style="white-space: normal"
+          >
+            <v-icon size="small" class="mt-1 mr-1 flex-shrink-0">mdi-circle-small</v-icon>
+            <span v-if="positions.length === 1">
+              The position <code>{{ positions[0] }}</code> is intronic and
+              cannot be interpreted with the transcript reference sequence
+              <code>{{ ref_id }}</code
+              >, which does not include intronic regions.
+            </span>
+            <span v-else-if="positions.length === 2">
+              The positions <code>{{ positions[0] }}</code> and
+              <code>{{ positions[1] }}</code> are intronic and cannot be
+              interpreted with the transcript reference sequence
+              <code>{{ ref_id }}</code
+              >, which does not include intronic regions.
+            </span>
+            <span v-else>
+              The positions
+              <code>{{ positions.slice(0, -1).join(", ") }}</code>
+              and
+              <code>{{ positions[positions.length - 1] }}</code> are intronic
+              and cannot be interpreted with the transcript reference sequence
+              <code>{{ ref_id }}</code
+              >, which does not include intronic regions.
+            </span>
+          </v-list-item-title>
         </v-list-item>
       </v-list>
 
@@ -62,7 +58,7 @@
         <v-sheet
           v-for="(s_d, ind) in error.options"
           :key="ind"
-          outlined
+          border
           class="pa-4 my-4"
         >
           <div class="text-subtitle-1 font-weight-medium mb-2">
@@ -80,7 +76,7 @@
 
           <v-divider class="my-3"></v-divider>
 
-          <div class="text-caption grey--text text--darken-1 mb-1">
+          <div class="text-caption text-grey-darken-1 mb-1">
             Reference sequence compatibility:
           </div>
 
@@ -91,7 +87,7 @@
           >
             <v-icon
               v-if="mapping && !mapping.slices_differ"
-              small
+              size="small"
               color="success"
               class="mr-1"
             >
@@ -99,7 +95,7 @@
             </v-icon>
             <v-icon
               v-else-if="mapping && mapping.slices_differ"
-              small
+              size="small"
               color="warning"
               class="mr-1"
             >
@@ -110,17 +106,16 @@
               The exonic sequence of <code>{{ ref_id }}</code>
               is identical to
               <code>{{ mapping.chr_id }}({{ ref_id }})</code>.
-              <v-tooltip v-if="mapping.tag && mapping.tag.details" bottom>
-                <template #activator="{ on, attrs }">
+              <v-tooltip v-if="mapping.tag && mapping.tag.details" location="bottom">
+                <template #activator="{ props }">
                   <v-chip
-                    v-bind="attrs"
-                    color="blue darken-1"
-                    text-color="blue darken-1"
-                    outlined
+                    v-bind="props"
+                    color="blue-darken-1"
+                    variant="outlined"
                     label
-                    x-small
+                    size="x-small"
                     class="ml-1"
-                    v-on="on"
+                    style="cursor: default"
                   >
                     {{ mapping.tag.details }}
                   </v-chip>
@@ -133,17 +128,16 @@
               The exonic sequence of <code>{{ ref_id }}</code>
               differs from
               <code>{{ mapping.chr_id }}({{ ref_id }})</code>.
-              <v-tooltip v-if="mapping.tag && mapping.tag.details" bottom>
-                <template #activator="{ on, attrs }">
+              <v-tooltip v-if="mapping.tag && mapping.tag.details" location="bottom">
+                <template #activator="{ props }">
                   <v-chip
-                    v-bind="attrs"
-                    color="blue darken-1"
-                    text-color="blue darken-1"
-                    outlined
+                    v-bind="props"
+                    color="blue-darken-1"
+                    variant="outlined"
                     label
-                    x-small
+                    size="x-small"
                     class="ml-1"
-                    v-on="on"
+                    style="cursor: default"
                   >
                     {{ mapping.tag.details }}
                   </v-chip>

@@ -4,7 +4,7 @@
     <div v-if="strand !== null" class="strand-section">
       <div class="strand-container">
         <div class="strand-content">
-          <v-icon color="black" small>
+          <v-icon color="black" size="small">
             {{
               strand === "+" ? "mdi-arrow-right-thick" : "mdi-arrow-left-thick"
             }}
@@ -21,19 +21,20 @@
       <div class="section-header">
         <div class="section-header-title">Exon Positions</div>
         <div class="section-actions">
-          <v-chip x-small outlined color="grey darken-1">
+          <v-chip size="x-small" variant="outlined" color="grey-darken-1">
             {{ exonData.length }} exons
           </v-chip>
           <v-btn
             v-if="scrollTargetExon"
-            x-small
+            size="x-small"
             icon
+            variant="text"
             color="#b71c1c"
             title="Scroll to variant"
             class="target-btn"
             @click="scrollToExon(scrollTargetExon)"
           >
-            <v-icon x-small>mdi-target</v-icon>
+            <v-icon size="small">mdi-target</v-icon>
           </v-btn>
         </div>
       </div>
@@ -72,10 +73,9 @@
             </div>
             <v-chip
               v-if="isExonAffected(exon.number)"
-              x-small
+              size="x-small"
               color="#b71c1c"
-              text-color="white"
-              class="variant-chip"
+              class="variant-chip text-white"
             >
               Variant
             </v-chip>
@@ -112,10 +112,9 @@
           </div>
           <v-chip
             v-if="isCdsAffected(index)"
-            x-small
+            size="x-small"
             color="#b71c1c"
-            text-color="white"
-            class="variant-chip"
+            class="variant-chip text-white"
           >
             Variant
           </v-chip>
@@ -552,6 +551,7 @@ export default {
 .target-btn {
   margin-left: 8px;
 }
+
 
 .exon-scroll-container {
   max-height: 160px;

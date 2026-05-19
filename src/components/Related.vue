@@ -4,22 +4,22 @@
 
     <v-alert v-if="related && related.error" type="error" class="ma-2">
       {{ related.error }}
-      <v-btn text small @click="retryLoadRelated()">Retry</v-btn>
+      <v-btn variant="text" size="small" @click="retryLoadRelated()">Retry</v-btn>
     </v-alert>
 
     <div v-if="related && !related.error">
       <!-- Assemblies -->
       <v-sheet>
-        <div v-if="related.assemblies" class="overline">Assemblies</div>
+        <div v-if="related.assemblies" class="text-uppercase">Assemblies</div>
 
         <v-hover
           v-for="(assembly, aindex) in related.assemblies"
           :key="aindex"
-          v-slot="{ hover }"
+          v-slot="{ isHovering }"
         >
           <div>
             <v-sheet
-              :color="hover ? 'grey lighten-4' : 'grey lighten-5'"
+              :color="isHovering ? 'grey-lighten-4' : 'grey-lighten-5'"
               class="pa-2 ma-1"
             >
               <v-row align="center" no-gutters>
@@ -28,27 +28,23 @@
                     {{ assembly.accession }}
                   </div>
                   <div class="v-list-item__subtitle">
-                    <v-chip small label>{{ assembly.name }}</v-chip>
-                    <v-chip class="ml-1" small label>
-                      {{ assembly.accession }}
-                      <v-tooltip top :open-delay="0" :close-delay="0">
-                        <template #activator="{ on, attrs }">
-                          <v-btn
-                            icon
-                            x-small
-                            v-bind="attrs"
-                            :href="nuccoreUrl(assembly.accession)"
-                            target="_blank"
-                            rel="noopener"
-                            aria-label="Open NCBI nuccore page"
-                            v-on="on"
-                          >
-                            <v-icon small>mdi-open-in-new</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>{{ nuccoreTip(assembly.accession) }}</span>
-                      </v-tooltip>
-                    </v-chip>
+                    <v-chip size="small" label>{{ assembly.name }}</v-chip>
+                    <v-tooltip location="top" :open-delay="0" :close-delay="0" :text="nuccoreTip(assembly.accession)">
+                      <template #activator="{ props }">
+                        <v-chip
+                          v-bind="props"
+                          class="ml-1"
+                          size="small"
+                          label
+                          :href="nuccoreUrl(assembly.accession)"
+                          target="_blank"
+                          rel="noopener"
+                        >
+                          {{ assembly.accession }}
+                          <v-icon size="x-small" class="ml-1">mdi-open-in-new</v-icon>
+                        </v-chip>
+                      </template>
+                    </v-tooltip>
                   </div>
                 </v-col>
                 <v-spacer />
@@ -60,15 +56,14 @@
                   cols="auto"
                   class="py-0"
                 >
-                  <v-tooltip bottom>
-                    <template #activator="{ on, attrs }">
+                  <v-tooltip location="bottom">
+                    <template #activator="{ props }">
                       <v-btn
                         color="primary"
-                        outlined
-                        small
+                        variant="outlined"
+                        size="small"
                         :loading="loading_accessions[assembly.accession]"
-                        v-bind="attrs"
-                        v-on="on"
+                        v-bind="props"
                         @click="map(assembly.accession, true)"
                       >
                         Map
@@ -90,30 +85,28 @@
                 <v-col>
                   <v-card
                     v-if="mapped_descriptions[assembly.accession]"
-                    tile
+                    rounded="0"
                     elevation="0"
                     color="white"
                   >
-                    <v-card-subtitle class="grey--text ml-2">
+                    <v-card-subtitle class="text-grey mt-3">
                       Mapped description to {{ assembly.accession }}
                     </v-card-subtitle>
                     <v-card-text>
-                      <v-row>
+                      <v-row align="center">
                         <v-col>
                           <div class="ok-description-link">
                             {{ mapped_descriptions[assembly.accession] }}
                           </div>
                         </v-col>
-                        <v-col class="shrink">
-                          <v-tooltip bottom>
-                            <template #activator="{ on, attrs }">
+                        <v-col cols="auto">
+                          <v-tooltip location="bottom">
+                            <template #activator="{ props }">
                               <v-btn
-                                v-clipboard="
-                                  mapped_descriptions[assembly.accession]
-                                "
-                                v-bind="attrs"
+                                v-bind="props"
                                 icon
-                                v-on="on"
+                                variant="plain"
+                                @click="copyToClipboard(mapped_descriptions[assembly.accession])"
                               >
                                 <v-icon>mdi-content-copy</v-icon>
                               </v-btn>
@@ -126,7 +119,7 @@
                   </v-card>
 
                   <div v-if="mapping_errors[assembly.accession]">
-                    <div class="grey--text ml-2 mt-2">
+                    <div class="text-grey mt-3">
                       Mapping description to {{ assembly.accession }} was
                       unsuccessful.
                     </div>
@@ -135,11 +128,10 @@
                         assembly.accession
                       ].errors"
                       :key="index"
-                      color="red lighten-1"
-                      tile
-                      border="left"
-                      dark
-                      dense
+                      color="red-lighten-1"
+                      rounded="0"
+                      border="start"
+                      density="compact"
                       class="mt-2"
                     >
                       <div>{{ getMessage(error) }}</div>
@@ -155,64 +147,56 @@
 
       <!-- Genes -->
       <v-sheet>
-        <div v-if="related.genes" class="overline mt-3">Genes</div>
+        <div v-if="related.genes" class="text-uppercase mt-3">Genes</div>
         <v-hover
           v-for="(gene, gindex) in related.genes"
           :key="'gene-' + gindex"
-          v-slot="{ hover: geneHover }"
+          v-slot="{ isHovering: geneHover }"
         >
           <div>
             <v-sheet
-              :color="geneHover ? 'grey lighten-4' : 'grey lighten-5'"
+              :color="geneHover ? 'grey-lighten-4' : 'grey-lighten-5'"
               class="pa-2 ma-1"
             >
               <v-row align="center" no-gutters>
                 <v-col class="py-0">
                   <div class="v-list-item__title">{{ gene.name }}</div>
                   <div>
-                    <v-chip small label class="ml-1">
+                    <v-chip size="small" label class="ml-1">
                       {{ gene.description }}
                     </v-chip>
-                    <v-chip small label class="ml-1">
-                      HGNC:{{ gene.hgnc_id }}
-                      <v-tooltip top :open-delay="0" :close-delay="0">
-                        <template #activator="{ on, attrs }">
-                          <v-btn
-                            icon
-                            x-small
-                            v-bind="attrs"
-                            :href="hgncUrl(gene.hgnc_id)"
-                            target="_blank"
-                            rel="noopener"
-                            aria-label="Open HGNC page"
-                            v-on="on"
-                          >
-                            <v-icon small>mdi-open-in-new</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>{{ hgncTip(gene.hgnc_id) }}</span>
-                      </v-tooltip>
-                    </v-chip>
-                    <v-chip v-if="getNcbiGeneId(gene)" small label class="ml-1">
-                      NCBI Gene: {{ getNcbiGeneId(gene) }}
-                      <v-tooltip top :open-delay="0" :close-delay="0">
-                        <template #activator="{ on, attrs }">
-                          <v-btn
-                            icon
-                            x-small
-                            v-bind="attrs"
-                            :href="ncbiGeneUrl(getNcbiGeneId(gene))"
-                            target="_blank"
-                            rel="noopener"
-                            aria-label="Open NCBI Gene page"
-                            v-on="on"
-                          >
-                            <v-icon small>mdi-open-in-new</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>{{ ncbiGeneTip(getNcbiGeneId(gene)) }}</span>
-                      </v-tooltip>
-                    </v-chip>
+                    <v-tooltip location="top" :open-delay="0" :close-delay="0" :text="hgncTip(gene.hgnc_id)">
+                      <template #activator="{ props }">
+                        <v-chip
+                          v-bind="props"
+                          size="small"
+                          label
+                          class="ml-1"
+                          :href="hgncUrl(gene.hgnc_id)"
+                          target="_blank"
+                          rel="noopener"
+                        >
+                          HGNC:{{ gene.hgnc_id }}
+                          <v-icon size="x-small" class="ml-1">mdi-open-in-new</v-icon>
+                        </v-chip>
+                      </template>
+                    </v-tooltip>
+                    <v-tooltip v-if="getNcbiGeneId(gene)" location="top" :open-delay="0" :close-delay="0" :text="ncbiGeneTip(getNcbiGeneId(gene))">
+                      <template #activator="{ props }">
+                        <v-chip
+                          v-bind="props"
+                          size="small"
+                          label
+                          class="ml-1"
+                          :href="ncbiGeneUrl(getNcbiGeneId(gene))"
+                          target="_blank"
+                          rel="noopener"
+                        >
+                          NCBI Gene: {{ getNcbiGeneId(gene) }}
+                          <v-icon size="x-small" class="ml-1">mdi-open-in-new</v-icon>
+                        </v-chip>
+                      </template>
+                    </v-tooltip>
                   </div>
                 </v-col>
               </v-row>
@@ -221,10 +205,10 @@
               <v-hover
                 v-for="(gsource, gsindex) in gene.providers"
                 :key="'provider-' + gsindex"
-                v-slot="{ hover: providerHover }"
+                v-slot="{ isHovering: providerHover }"
               >
                 <v-sheet
-                  :color="providerHover ? 'grey lighten-4' : 'grey lighten-3'"
+                  :color="providerHover ? 'grey-lighten-4' : 'grey-lighten-3'"
                   class="pa-2 ma-1"
                 >
                   <v-row align="center" no-gutters>
@@ -233,44 +217,28 @@
                         {{ gsource.accession }}
                       </div>
                       <div class="v-list-item__subtitle">
-                        <v-chip small label>RefSeqGene</v-chip>
-                        <v-chip small label class="ml-1">
-                          {{ gsource.accession }}
-                          <v-tooltip top :open-delay="0" :close-delay="0">
-                            <template #activator="{ on, attrs }">
-                              <v-btn
-                                icon
-                                x-small
-                                v-bind="attrs"
-                                :href="
-                                  linkForIdentifier(
-                                    gsource.accession,
-                                    gsource.name,
-                                  ).href
-                                "
-                                target="_blank"
-                                rel="noopener"
-                                :aria-label="
-                                  linkForIdentifier(
-                                    gsource.accession,
-                                    gsource.name,
-                                  ).aria
-                                "
-                                v-on="on"
-                              >
-                                <v-icon small>mdi-open-in-new</v-icon>
-                              </v-btn>
-                            </template>
-                            <span>
-                              {{
-                                linkForIdentifier(
-                                  gsource.accession,
-                                  gsource.name,
-                                ).tip
-                              }}
-                            </span>
-                          </v-tooltip>
-                        </v-chip>
+                        <v-chip size="small" label>RefSeqGene</v-chip>
+                        <v-tooltip
+                          location="top"
+                          :open-delay="0"
+                          :close-delay="0"
+                          :text="linkForIdentifier(gsource.accession, gsource.name).tip"
+                        >
+                          <template #activator="{ props }">
+                            <v-chip
+                              v-bind="props"
+                              size="small"
+                              label
+                              class="ml-1"
+                              :href="linkForIdentifier(gsource.accession, gsource.name).href"
+                              target="_blank"
+                              rel="noopener"
+                            >
+                              {{ gsource.accession }}
+                              <v-icon size="x-small" class="ml-1">mdi-open-in-new</v-icon>
+                            </v-chip>
+                          </template>
+                        </v-tooltip>
                       </div>
                     </v-col>
                     <v-spacer />
@@ -282,15 +250,14 @@
                       cols="auto"
                       class="py-0"
                     >
-                      <v-tooltip bottom>
-                        <template #activator="{ on, attrs }">
+                      <v-tooltip location="bottom">
+                        <template #activator="{ props }">
                           <v-btn
                             color="primary"
-                            outlined
-                            small
+                            variant="outlined"
+                            size="small"
                             :loading="loading_accessions[gsource.accession]"
-                            v-bind="attrs"
-                            v-on="on"
+                            v-bind="props"
                             @click="map(gsource.accession, false)"
                           >
                             Map
@@ -312,30 +279,28 @@
                     <v-col>
                       <v-card
                         v-if="mapped_descriptions[gsource.accession]"
-                        tile
+                        rounded="0"
                         elevation="0"
-                        color="grey lighten-4"
+                        color="grey-lighten-4"
                       >
-                        <v-card-subtitle class="grey--text ml-2">
+                        <v-card-subtitle class="text-grey mt-3">
                           Mapped description to {{ gsource.accession }}
                         </v-card-subtitle>
                         <v-card-text>
-                          <v-row>
+                          <v-row align="center">
                             <v-col>
                               <div class="ok-description-link">
                                 {{ mapped_descriptions[gsource.accession] }}
                               </div>
                             </v-col>
-                            <v-col class="shrink">
-                              <v-tooltip bottom>
-                                <template #activator="{ on, attrs }">
+                            <v-col cols="auto">
+                              <v-tooltip location="bottom">
+                                <template #activator="{ props }">
                                   <v-btn
-                                    v-clipboard="
-                                      mapped_descriptions[gsource.accession]
-                                    "
-                                    v-bind="attrs"
+                                    v-bind="props"
                                     icon
-                                    v-on="on"
+                                    variant="plain"
+                                    @click="copyToClipboard(mapped_descriptions[gsource.accession])"
                                   >
                                     <v-icon>mdi-content-copy</v-icon>
                                   </v-btn>
@@ -348,7 +313,7 @@
                       </v-card>
 
                       <div v-if="mapping_errors[gsource.accession]">
-                        <div class="grey--text ml-2 mt-2">
+                        <div class="text-grey mt-3">
                           Mapping description to {{ gsource.accession }} was
                           unsuccessful.
                         </div>
@@ -357,11 +322,10 @@
                             gsource.accession
                           ].errors"
                           :key="index"
-                          color="red lighten-1"
-                          tile
-                          border="left"
-                          dark
-                          dense
+                          color="red-lighten-1"
+                          rounded="0"
+                          border="start"
+                          density="compact"
                           class="mt-2"
                         >
                           <div>{{ getMessage(error) }}</div>
@@ -377,10 +341,10 @@
               <v-hover
                 v-for="(transcript, tindex) in gene.transcripts"
                 :key="'transcript-' + tindex"
-                v-slot="{ hover: transcriptHover }"
+                v-slot="{ isHovering: transcriptHover }"
               >
                 <v-sheet
-                  :color="transcriptHover ? 'grey lighten-4' : 'grey lighten-3'"
+                  :color="transcriptHover ? 'grey-lighten-4' : 'grey-lighten-3'"
                   class="pa-2 ma-1"
                 >
                   <div
@@ -397,92 +361,59 @@
                             v-if="tsource.description"
                             class="ml-1"
                             label
-                            small
+                            size="small"
                           >
                             {{ tsource.description }}
                           </v-chip>
-                          <v-chip class="ml-1" label small>
-                            {{ tsource.name }}
-                            <v-tooltip top :open-delay="0" :close-delay="0">
-                              <template #activator="{ on, attrs }">
-                                <v-btn
-                                  icon
-                                  x-small
-                                  v-bind="attrs"
-                                  :href="
-                                    linkForIdentifier(
-                                      tsource.transcript_accession,
-                                      tsource.name,
-                                    ).href
-                                  "
-                                  target="_blank"
-                                  rel="noopener"
-                                  :aria-label="
-                                    linkForIdentifier(
-                                      tsource.transcript_accession,
-                                      tsource.name,
-                                    ).aria
-                                  "
-                                  v-on="on"
-                                >
-                                  <v-icon small>mdi-open-in-new</v-icon>
-                                </v-btn>
-                              </template>
-                              <span>
-                                {{
-                                  linkForIdentifier(
-                                    tsource.transcript_accession,
-                                    tsource.name,
-                                  ).tip
-                                }}
-                              </span>
-                            </v-tooltip>
-                          </v-chip>
-                          <v-chip class="ml-1" label small>
-                            {{ tsource.protein_accession }}
-                            <v-tooltip top :open-delay="0" :close-delay="0">
-                              <template #activator="{ on, attrs }">
-                                <v-btn
-                                  icon
-                                  x-small
-                                  v-bind="attrs"
-                                  :href="
-                                    linkForIdentifier(
-                                      tsource.protein_accession,
-                                      tsource.name,
-                                    ).href
-                                  "
-                                  target="_blank"
-                                  rel="noopener"
-                                  :aria-label="
-                                    linkForIdentifier(
-                                      tsource.protein_accession,
-                                      tsource.name,
-                                    ).aria
-                                  "
-                                  v-on="on"
-                                >
-                                  <v-icon small>mdi-open-in-new</v-icon>
-                                </v-btn>
-                              </template>
-                              <span>
-                                {{
-                                  linkForIdentifier(
-                                    tsource.protein_accession,
-                                    tsource.name,
-                                  ).tip
-                                }}
-                              </span>
-                            </v-tooltip>
-                          </v-chip>
+                          <v-tooltip
+                            location="top"
+                            :open-delay="0"
+                            :close-delay="0"
+                            :text="linkForIdentifier(tsource.transcript_accession, tsource.name).tip"
+                          >
+                            <template #activator="{ props }">
+                              <v-chip
+                                v-bind="props"
+                                class="ml-1"
+                                label
+                                size="small"
+                                :href="linkForIdentifier(tsource.transcript_accession, tsource.name).href"
+                                target="_blank"
+                                rel="noopener"
+                              >
+                                {{ tsource.name }}
+                                <v-icon size="x-small" class="ml-1">mdi-open-in-new</v-icon>
+                              </v-chip>
+                            </template>
+                          </v-tooltip>
+                          <v-tooltip
+                            location="top"
+                            :open-delay="0"
+                            :close-delay="0"
+                            :text="linkForIdentifier(tsource.protein_accession, tsource.name).tip"
+                          >
+                            <template #activator="{ props }">
+                              <v-chip
+                                v-bind="props"
+                                class="ml-1"
+                                label
+                                size="small"
+                                :href="linkForIdentifier(tsource.protein_accession, tsource.name).href"
+                                target="_blank"
+                                rel="noopener"
+                              >
+                                {{ tsource.protein_accession }}
+                                <v-icon size="x-small" class="ml-1">mdi-open-in-new</v-icon>
+                              </v-chip>
+                            </template>
+                          </v-tooltip>
                           <v-chip
                             v-if="transcript.tag"
                             class="ml-1"
-                            color="green darken-4"
-                            text-color="green darken-4"
-                            outlined
+                            color="green-darken-4"
+                            variant="outlined"
                             label
-                            small
+                            size="small"
                           >
                             {{ transcript.tag }}
                           </v-chip>
@@ -496,17 +427,16 @@
                         cols="auto"
                         class="py-0"
                       >
-                        <v-tooltip bottom>
-                          <template #activator="{ on, attrs }">
+                        <v-tooltip location="bottom">
+                          <template #activator="{ props }">
                             <v-btn
                               color="primary"
-                              outlined
-                              small
+                              variant="outlined"
+                              size="small"
                               :loading="
                                 loading_accessions[tsource.transcript_accession]
                               "
-                              v-bind="attrs"
-                              v-on="on"
+                              v-bind="props"
                               @click="map(tsource.transcript_accession, false)"
                             >
                               Map
@@ -531,16 +461,16 @@
                           v-if="
                             mapped_descriptions[tsource.transcript_accession]
                           "
-                          tile
+                          rounded="0"
                           elevation="0"
-                          color="grey lighten-4"
+                          color="grey-lighten-4"
                         >
-                          <v-card-subtitle class="grey--text ml-2">
+                          <v-card-subtitle class="text-grey mt-3">
                             Mapped description to
                             {{ tsource.transcript_accession }}
                           </v-card-subtitle>
                           <v-card-text>
-                            <v-row>
+                            <v-row align="center">
                               <v-col>
                                 <div class="ok-description-link">
                                   {{
@@ -550,18 +480,14 @@
                                   }}
                                 </div>
                               </v-col>
-                              <v-col class="shrink">
-                                <v-tooltip bottom>
-                                  <template #activator="{ on, attrs }">
+                              <v-col cols="auto">
+                                <v-tooltip location="bottom">
+                                  <template #activator="{ props }">
                                     <v-btn
-                                      v-clipboard="
-                                        mapped_descriptions[
-                                          tsource.transcript_accession
-                                        ]
-                                      "
-                                      v-bind="attrs"
+                                      v-bind="props"
                                       icon
-                                      v-on="on"
+                                      variant="plain"
+                                      @click="copyToClipboard(mapped_descriptions[tsource.transcript_accession])"
                                     >
                                       <v-icon>mdi-content-copy</v-icon>
                                     </v-btn>
@@ -576,7 +502,7 @@
                         <div
                           v-if="mapping_errors[tsource.transcript_accession]"
                         >
-                          <div class="grey--text ml-2 mt-2">
+                          <div class="text-grey mt-3">
                             Mapping description to
                             {{ tsource.transcript_accession }} was unsuccessful.
                           </div>
@@ -585,11 +511,10 @@
                               tsource.transcript_accession
                             ].errors"
                             :key="index"
-                            color="red lighten-1"
-                            tile
-                            border="left"
-                            dark
-                            dense
+                            color="red-lighten-1"
+                            rounded="0"
+                            border="start"
+                            density="compact"
                             class="mt-2"
                           >
                             <div>{{ getMessage(error) }}</div>
@@ -605,14 +530,14 @@
         </v-hover>
       </v-sheet>
 
-      <v-expansion-panels focusable hover flat class="mt-3 mb-3">
+      <v-expansion-panels flat class="mt-3 mb-3">
         <v-expansion-panel>
-          <v-expansion-panel-header>
+          <v-expansion-panel-title>
             View response as a tree
-          </v-expansion-panel-header>
-          <v-expansion-panel-content>
+          </v-expansion-panel-title>
+          <v-expansion-panel-text>
             <JsonPretty :summary="related" />
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
     </div>
@@ -654,12 +579,16 @@ export default {
     this.locations = this.get_locations();
     this.get_related_references_retriever();
   },
-  beforeDestroy: function () {
+  beforeUnmount: function () {
     if (this.retryTimeoutId) {
       clearTimeout(this.retryTimeoutId);
     }
   },
   methods: {
+    copyToClipboard(text) {
+      navigator.clipboard.writeText(text);
+    },
+
     get_related_references_retriever: function (retryCount) {
       if (retryCount === undefined) {
         retryCount = 0;
@@ -1124,8 +1053,8 @@ export default {
         isAssembly = false;
       }
 
-      this.$set(this.mapping_errors, targetAccession, null);
-      this.$set(this.loading_accessions, targetAccession, true);
+      this.mapping_errors[targetAccession] = null;
+      this.loading_accessions[targetAccession] = true;
 
       var selectorId = this.determineSelectorId(isAssembly, targetAccession);
 
@@ -1160,22 +1089,17 @@ export default {
 
     handleMappingSuccess: function (targetAccession, response) {
       if (response.data) {
-        this.$set(this.loading_accessions, targetAccession, false);
-        this.$set(
-          this.mapped_descriptions,
-          targetAccession,
-          response.data.mapped_description,
-        );
+        this.loading_accessions[targetAccession] = false;
+        this.mapped_descriptions[targetAccession] = response.data.mapped_description;
       }
     },
 
     handleMappingError: function (targetAccession, error) {
-      this.$set(this.loading_accessions, targetAccession, false);
+      this.loading_accessions[targetAccession] = false;
 
       var errorData;
 
       if (error.details) {
-        // Wrap in errors array for consistent template rendering
         errorData = { errors: [error] };
       } else if (error.response) {
         if (
@@ -1197,7 +1121,8 @@ export default {
         errorData = { errors: [{ details: "Some error occurred." }] };
       }
 
-      this.$set(this.mapping_errors, targetAccession, errorData);
+      // Wrap in errors array for consistent template rendering
+      this.mapping_errors[targetAccession] = errorData;
     },
 
     canMapToAssembly: function () {

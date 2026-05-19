@@ -73,18 +73,18 @@ export default {
   margin-top: 5px;
   margin-left: 5px;
   padding: 5px;
-  background-color: var(--grey-lighten-5);
+  background-color: #fafafa;
 }
 
 .variant {
   font-family: monospace;
   margin-top: 15px;
   padding: 5px;
-  background-color: var(--blue-grey-lighten-5);
+  background-color: #eceff1;
 }
 
 .seq-variant {
-  background-color: var(--blue-grey-lighten-5);
+  background-color: #eceff1;
   display: inline-block;
   vertical-align: middle;
   text-align: center;

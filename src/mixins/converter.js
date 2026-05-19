@@ -1,9 +1,6 @@
 /**
- * Converter Mixin for Vue 2
- *
  * Provides HGVS coordinate conversion functions for genomic, noncoding, and coding positions.
  * Based on Mutalyzer Crossmapper: https://github.com/mutalyzer/crossmapper
- *
  */
 
 export default {

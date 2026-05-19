@@ -2,8 +2,8 @@
   <div>
     <v-row align="center">
       <v-col v-if="tooltip && to_name" class="grow">
-        <v-tooltip bottom>
-          <template #activator="{ on, attrs }">
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
             <router-link
               v-if="to_name"
               :class="css_class"
@@ -13,11 +13,11 @@
                 query: to_query,
               }"
             >
-              <div :class="css_class" v-bind="attrs" v-on="on">
+              <div :class="css_class" v-bind="props">
                 {{ description }}
               </div>
             </router-link>
-            <div v-else :class="css_class" v-bind="attrs" v-on="on">
+            <div v-else :class="css_class" v-bind="props">
               {{ description }}
             </div>
           </template>
@@ -39,17 +39,16 @@
           {{ description }}
         </div>
       </v-col>
-      <v-col v-if="tag" class="shrink">
-        <v-tooltip bottom>
-          <template #activator="{ on, attrs }">
+      <v-col v-if="tag" cols="auto">
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
             <v-chip
-              v-bind="attrs"
+              v-bind="props"
               :color="tagStyles.color"
-              :text-color="tagStyles.textColor"
-              :outlined="tagStyles.outlined"
+              variant="outlined"
               label
-              small
-              v-on="on"
+              size="small"
+              style="cursor: default"
             >
               {{ tag.details }}
             </v-chip>
@@ -57,16 +56,15 @@
           <span>{{ tagTooltip }}</span>
         </v-tooltip>
       </v-col>
-      <v-col v-if="selector && selector.id && !mapping_checked" class="shrink">
-        <v-tooltip bottom>
-          <template #activator="{ on, attrs }">
+      <v-col v-if="selector && selector.id && !mapping_checked" cols="auto">
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
             <v-btn
               color="primary"
-              outlined
-              small
+              variant="outlined"
+              size="small"
               :loading="loading"
-              v-bind="attrs"
-              v-on="on"
+              v-bind="props"
               @click="map()"
             >
               Map
@@ -75,10 +73,10 @@
           <span> Map this description to {{ selector.id }}. </span>
         </v-tooltip>
       </v-col>
-      <v-col class="shrink">
-        <v-tooltip bottom>
-          <template #activator="{ on, attrs }">
-            <v-btn v-clipboard="description" v-bind="attrs" icon v-on="on">
+      <v-col cols="auto">
+        <v-tooltip location="bottom">
+          <template #activator="{ props }">
+            <v-btn v-bind="props" icon variant="plain" @click="copyToClipboard(description)">
               <v-icon>mdi-content-copy</v-icon>
             </v-btn>
           </template>
@@ -88,42 +86,42 @@
     </v-row>
     <v-row v-if="mapped_description">
       <v-col>
-        <v-card tile elevation="0" color="grey lighten-5">
-          <v-card-subtitle class="grey--text ml-2"
+        <v-card rounded="0" elevation="0" color="grey-lighten-5">
+          <v-card-subtitle class="text-grey ml-2"
             >Mapped description to {{ selector.id }}</v-card-subtitle
           >
-          <v-card-text
-            ><v-row
-              ><v-col>
+          <v-card-text>
+            <v-row>
+              <v-col>
                 <div :class="css_class">
                   {{ mapped_description }}
-                </div></v-col
-              >
-              <v-col class="shrink">
-                <v-tooltip bottom>
-                  <template #activator="{ on, attrs }">
+                </div>
+              </v-col>
+              <v-col cols="auto">
+                <v-tooltip location="bottom">
+                  <template #activator="{ props }">
                     <v-btn
-                      v-clipboard="mapped_description"
-                      v-bind="attrs"
+                      v-bind="props"
                       icon
-                      v-on="on"
+                      variant="plain"
+                      @click="copyToClipboard(mapped_description)"
                     >
                       <v-icon>mdi-content-copy</v-icon>
                     </v-btn>
                   </template>
                   <span>Copy</span>
                 </v-tooltip>
-              </v-col></v-row
-            >
+              </v-col>
+            </v-row>
             <v-expansion-panels
               v-if="mapped_response && mapped_response.ref_seq_differences"
               class="my-2"
               flat
-              tile
+              rounded="0"
             >
               <v-expansion-panel>
-                <v-expansion-panel-header
-                  class="overline blue--text text"
+                <v-expansion-panel-title
+                  class="text-uppercase text-blue"
                   style="background: #e1f5fe"
                   disable-icon-rotate
                 >
@@ -131,9 +129,9 @@
                   <template #actions>
                     <v-icon color="info"> mdi-alert-circle </v-icon>
                   </template>
-                </v-expansion-panel-header>
-                <v-expansion-panel-content style="background: #e1f5fe">
-                  <span class="overline grey--text text"
+                </v-expansion-panel-title>
+                <v-expansion-panel-text style="background: #e1f5fe">
+                  <span class="text-uppercase text-grey"
                     >Reference Sequences Description</span
                   >
                   <Description
@@ -148,7 +146,7 @@
                         mapped_response.reference_sequences_description,
                     }"
                   />
-                  <span class="overline grey--text text"
+                  <span class="text-uppercase text-grey"
                     >Unfiltered Mapped Description</span
                   >
                   <Description
@@ -161,7 +159,7 @@
                         mapped_response.unfiltered_mapped_description,
                     }"
                   />
-                </v-expansion-panel-content>
+                </v-expansion-panel-text>
               </v-expansion-panel>
             </v-expansion-panels>
           </v-card-text>
@@ -170,7 +168,7 @@
     </v-row>
     <v-row v-if="mapping_errors">
       <v-col>
-        <div class="grey--text ml-2">
+        <div class="text-grey ml-2">
           Mapping description to {{ selector.id }} was unsuccessful.
         </div>
       </v-col>
@@ -180,11 +178,10 @@
         <v-alert
           v-for="(error, index) in mapping_errors.errors"
           :key="index"
-          color="red lighten-1"
-          tile
-          border="left"
-          dark
-          dense
+          color="red-lighten-1"
+          rounded="0"
+          border="start"
+          density="compact"
         >
           <div>
             {{ getMessage(error) }}
@@ -220,23 +217,11 @@ export default {
   computed: {
     tagStyles() {
       if (this.css_class === "ok-description-link") {
-        return {
-          color: "green darken-4",
-          textColor: "green darken-4",
-          outlined: true,
-        };
+        return { color: "green-darken-4" };
       } else if (this.css_class === "other-description-link") {
-        return {
-          color: "blue darken-1",
-          textColor: "blue darken-1",
-          outlined: true,
-        };
+        return { color: "blue-darken-1" };
       }
-      return {
-        color: "white",
-        textColor: "white",
-        outlined: true,
-      };
+      return { color: "white" };
     },
 
     tagTooltip() {
@@ -253,6 +238,9 @@ export default {
     },
   },
   methods: {
+    copyToClipboard(text) {
+      navigator.clipboard.writeText(text);
+    },
     map: function () {
       if (this.description && this.selector && this.selector.id) {
         this.mapping_errors = null;
