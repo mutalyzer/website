@@ -13,8 +13,9 @@
     </v-row>
     <v-row class="pl-10 pr-10 mb-6">
       <v-col cols="12">
-        <v-hover v-slot="{ isHovering }">
+        <v-hover v-slot="{ isHovering, props }">
           <v-card
+            v-bind="props"
             class="mx-auto transition-swing pb-4"
             color="grey-lighten-5"
             :elevation="isHovering ? 4 : 2"
@@ -123,8 +124,9 @@
 
     <v-row class="pl-10 pr-10 pb-10">
       <v-col cols="12" sm="6" lg="6">
-        <v-hover v-slot="{ isHovering }">
+        <v-hover v-slot="{ isHovering, props }">
           <v-card
+            v-bind="props"
             class="mx-auto transition-swing"
             color="grey-lighten-4"
             :elevation="isHovering ? 4 : 2"
@@ -143,8 +145,9 @@
       </v-col>
 
       <v-col cols="12" sm="6" lg="6">
-        <v-hover v-slot="{ isHovering }">
+        <v-hover v-slot="{ isHovering, props }">
           <v-card
+            v-bind="props"
             class="mx-auto transition-swing"
             color="grey-lighten-3"
             :elevation="isHovering ? 4 : 2"

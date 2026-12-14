@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-row align="center">
+    <v-row align="center" dense>
       <v-col v-if="tooltip && to_name" class="grow">
         <v-tooltip location="bottom">
           <template #activator="{ props }">
@@ -76,7 +76,7 @@
       <v-col cols="auto">
         <v-tooltip location="bottom">
           <template #activator="{ props }">
-            <v-btn v-bind="props" icon variant="plain" @click="copyToClipboard(description)">
+            <v-btn v-bind="props" icon variant="plain" density="comfortable" @click="copyToClipboard(description)">
               <v-icon>mdi-content-copy</v-icon>
             </v-btn>
           </template>
@@ -84,14 +84,15 @@
         </v-tooltip>
       </v-col>
     </v-row>
-    <v-row v-if="mapped_description">
-      <v-col>
-        <v-card rounded="0" elevation="0" color="grey-lighten-5">
-          <v-card-subtitle class="text-grey ml-2"
-            >Mapped description to {{ selector.id }}</v-card-subtitle
-          >
-          <v-card-text>
-            <v-row>
+    <v-row v-if="mapped_description" dense>
+      <v-col class="pt-0">
+        <v-card rounded="0" elevation="0" color="grey-lighten-5" class="pt-2">
+          <!-- Padded as the description links (ok-description-link). -->
+          <div class="text-caption text-grey" style="padding: 0 10px">
+            Mapped description to {{ selector.id }}
+          </div>
+          <v-card-text class="pa-0">
+            <v-row align="center" no-gutters>
               <v-col>
                 <div :class="css_class">
                   {{ mapped_description }}
@@ -104,6 +105,7 @@
                       v-bind="props"
                       icon
                       variant="plain"
+                      density="comfortable"
                       @click="copyToClipboard(mapped_description)"
                     >
                       <v-icon>mdi-content-copy</v-icon>

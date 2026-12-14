@@ -19,7 +19,7 @@
           <div class="body">
             <!-- Genomic Description -->
             <div v-if="hasGenomicDescription" class="item">
-              <div class="text-uppercase">Genomic Description</div>
+              <div class="label-overline">Genomic Description</div>
               <Description
                 :description="response.equivalent_descriptions.g[0].description"
                 css_class="ok-description-link"
@@ -35,7 +35,7 @@
             <div v-if="shouldShowCodingDescription" class="item">
               <v-row align="center" no-gutters>
                 <v-col>
-                  <div class="text-uppercase mb-0">
+                  <div class="label-overline mb-0">
                     {{ transcriptDescriptionTitle }}
                   </div>
                   <div
@@ -104,7 +104,7 @@
           </div>
           <div class="body">
             <div v-if="rnaDescription" class="item">
-              <div class="text-uppercase">{{ rnaDescriptionTitle }}</div>
+              <div class="label-overline">{{ rnaDescriptionTitle }}</div>
               <Description
                 :description="rnaDescription"
                 css_class="ok-description-link"
@@ -114,7 +114,7 @@
             </div>
 
             <div v-if="response.rna && response.rna.errors" class="item">
-              <div class="text-uppercase">Predictions</div>
+              <div class="label-overline">Predictions</div>
               <v-alert
                 v-for="(error, index) in response.rna.errors"
                 :key="index"
@@ -155,7 +155,7 @@
         <div class="item">
           <v-row align="center" no-gutters>
             <v-col>
-              <div class="text-uppercase">Predicted Protein Description</div>
+              <div class="label-overline">Predicted Protein Description</div>
             </v-col>
             <v-col v-if="hasProteinSequences" cols="auto">
               <v-btn

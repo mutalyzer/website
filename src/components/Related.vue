@@ -10,7 +10,7 @@
     <div v-if="related && !related.error">
       <!-- Assemblies -->
       <v-sheet>
-        <div v-if="related.assemblies" class="text-uppercase">Assemblies</div>
+        <div v-if="related.assemblies" class="label-overline">Assemblies</div>
 
         <v-hover
           v-for="(assembly, aindex) in related.assemblies"
@@ -147,7 +147,7 @@
 
       <!-- Genes -->
       <v-sheet>
-        <div v-if="related.genes" class="text-uppercase mt-3">Genes</div>
+        <div v-if="related.genes" class="label-overline mt-3">Genes</div>
         <v-hover
           v-for="(gene, gindex) in related.genes"
           :key="'gene-' + gindex"

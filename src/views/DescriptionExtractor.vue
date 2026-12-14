@@ -1,14 +1,14 @@
 <template>
   <v-container>
-    <v-layout>
-      <v-flex xs12>
-        <h1 class="display-1 mt-10">Description Extractor</h1>
+    <v-row>
+      <v-col xs12>
+        <h1 class="text-headline-large mt-10">Description Extractor</h1>
         <p>
           Generates the HGVS variant description from a reference sequence and
           an observed sequence.
         </p>
         <v-sheet elevation="2" class="mt-10 pa-10">
-          <v-form ref="form" v-model="valid" :lazy-validation="lazy">
+          <v-form ref="form" v-model="valid">
             <v-row>
               <v-col cols="12">
                 <v-text-field
@@ -62,8 +62,8 @@
         <v-sheet v-if="summary" elevation="2" class="pa-10 mt-10">
           <Description :description="summary" />
         </v-sheet>
-      </v-flex>
-    </v-layout>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 
@@ -77,7 +77,6 @@ export default {
   },
   data: () => ({
     valid: true,
-    lazy: false,
     reference: "",
     observed: "",
     position: "",

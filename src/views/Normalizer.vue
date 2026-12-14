@@ -264,6 +264,7 @@
           :type="
             isIntronicPositionError() ||
             isGeneAsReferenceIdError() ||
+            isChromosomeAsReferenceIdError() ||
             isSelectorOptionsError()
               ? 'warning'
               : 'error'
@@ -277,6 +278,7 @@
               v-if="
                 isIntronicPositionError() ||
                 isGeneAsReferenceIdError() ||
+                isChromosomeAsReferenceIdError() ||
                 isSelectorOptionsError()
               "
               class="grow text-uppercase"
@@ -318,7 +320,7 @@
                 class="pt-5 pr-10 pb-5 pl-10"
                 color="grey-lighten-5"
               >
-                <div v-if="correctionsPerformed()" class="text-uppercase">
+                <div v-if="correctionsPerformed()" class="label-overline">
                   Input Description
                 </div>
                 <div
@@ -328,7 +330,7 @@
                   {{ inputDescription }}
                 </div>
                 <div v-if="response.infos">
-                  <div class="text-uppercase">Corrections / Info Messages</div>
+                  <div class="label-overline">Corrections / Info Messages</div>
                   <v-alert
                     v-for="(info, index) in response.infos"
                     :key="index"
@@ -358,7 +360,7 @@
                   </v-alert>
                 </div>
                 <div v-if="correctionsPerformed() && showCorrections">
-                  <div class="text-uppercase">Corrected Description</div>
+                  <div class="label-overline">Corrected Description</div>
                   <div :class="getCorrectedDescriptionClass()">
                     {{ response.corrected_description }}
                   </div>
@@ -377,8 +379,18 @@
               :error="response.errors[0]"
             />
 
+            <ChromosomeAsReferenceIdError
+              v-if="isChromosomeAsReferenceIdError()"
+              :error="response.errors[0]"
+            />
+
             <SelectorOptionsError
               v-if="isSelectorOptionsError()"
+              :error="response.errors[0]"
+            />
+
+            <PartialSelectorError
+              v-if="isPartialSelectorError()"
               :error="response.errors[0]"
             />
 
@@ -386,7 +398,9 @@
               v-if="
                 !isIntronicPositionError() &&
                 !isGeneAsReferenceIdError() &&
+                !isChromosomeAsReferenceIdError() &&
                 !isSelectorOptionsError() &&
+                !isPartialSelectorError() &&
                 errorsEncountered()
               "
               class="pt-10 pr-10 pb-8 pl-10"
@@ -457,19 +471,37 @@
             <v-expansion-panel-title class="text-uppercase">{{ getTranscriptsPanelTitle() }}</v-expansion-panel-title>
             <v-expansion-panel-text>
               <div class="pt-5">
-                <v-sheet
-                  v-for="equivalent in getEquivalentDescriptions(
-                    response.equivalent_descriptions,
-                  )"
-                  :key="equivalent.type"
+                <div
+                  v-for="heading in currentTranscriptsHeadings"
+                  :key="heading.assembly"
+                  class="mb-4"
                 >
-                  <div class="text-uppercase">{{ equivalent.type }}</div>
+                  <div class="text-subtitle-1 font-weight-medium">
+                    {{ heading.label }}
+                  </div>
+                  <div
+                    v-if="heading.releases.length"
+                    class="text-body-2 text-medium-emphasis"
+                  >
+                    {{ releasesText(heading.releases) }}
+                  </div>
+                </div>
+                <!-- Shifted under the assembly headings, if any. -->
+                <v-sheet
+                  v-for="equivalent in currentEquivalents"
+                  :key="equivalent.type"
+                  :class="{
+                    'ml-4': currentTranscriptsHeadings.length,
+                  }"
+                >
+                  <div class="label-overline">{{ equivalent.type }}</div>
                   <v-sheet
                     v-for="(e_d, index) in equivalent.descriptions"
                     :key="index"
                   >
-                    <v-hover v-slot="{ isHovering }">
+                    <v-hover v-slot="{ isHovering, props }">
                       <v-sheet
+                        v-bind="props"
                         :color="isHovering ? 'grey-lighten-3' : ''"
                         class="pa-2 ma-1"
                       >
@@ -498,6 +530,21 @@
                           }"
                           :tag="e_d.tag"
                         />
+                        <!-- E.g., still in GRCh37, but not in GRCh38. -->
+                        <div
+                          v-if="e_d.last_annotation_release"
+                          class="text-caption text-medium-emphasis ml-3"
+                        >
+                          <v-icon size="x-small" class="mr-1"
+                            >mdi-history</v-icon
+                          >{{
+                            lastAnnotationReleaseText(
+                              e_d.last_annotation_release,
+                              e_d.annotation_releases,
+                              true,
+                            )
+                          }}
+                        </div>
                       </v-sheet>
                     </v-hover>
                     <v-divider
@@ -505,6 +552,10 @@
                     ></v-divider>
                   </v-sheet>
                 </v-sheet>
+                <OlderTranscripts
+                  :options="olderEquivalents"
+                  :current="currentEquivalents"
+                />
               </div>
             </v-expansion-panel-text>
           </v-expansion-panel>
@@ -576,9 +627,9 @@
             <v-expansion-panel-title class="text-uppercase">Internals</v-expansion-panel-title>
             <v-expansion-panel-text>
               <div v-if="response.supremal" class="pl-5">
-                <div class="text-uppercase">Supremal variant</div>
+                <div class="label-overline">Supremal variant</div>
                 <div class="pl-5 pr-5">
-                  <div class="text-uppercase">HGVS</div>
+                  <div class="label-overline">HGVS</div>
                   <Description
                     :description="response.supremal.hgvs"
                     :css_class="'ok-description-link'"
@@ -586,7 +637,7 @@
                     :to_params="{ descriptionRouter: response.supremal.hgvs }"
                     :to_query="getParams()"
                   />
-                  <div class="text-uppercase">SPDI</div>
+                  <div class="label-overline">SPDI</div>
                   <Description
                     :description="response.supremal.spdi"
                     :css_class="'ok-description'"
@@ -598,7 +649,7 @@
                 v-if="response.local_supremal && response.local_supremal.hgvs"
                 class="pl-5"
               >
-                <div class="text-uppercase">Local Supremal</div>
+                <div class="label-overline">Local Supremal</div>
                 <div class="pl-5 pr-5">
                   <Description
                     :description="response.local_supremal.hgvs"
@@ -799,8 +850,12 @@ import Description from "../components/Description.vue";
 import ChromosomalDescriptions from "../components/ChromosomalDescriptions.vue";
 import DotGraph from "../components/DotGraph.vue";
 import GeneAsReferenceIdError from "../components/GeneAsReferenceIdError.vue";
+import ChromosomeAsReferenceIdError from "../components/ChromosomeAsReferenceIdError.vue";
 import SelectorOptionsError from "../components/SelectorOptionsError.vue";
 import IntronicPositionError from "../components/IntronicPositionError.vue";
+import PartialSelectorError from "../components/PartialSelectorError.vue";
+import OlderTranscripts from "../components/OlderTranscripts.vue";
+import annotationRelease from "../mixins/annotationRelease.js";
 
 export default {
   components: {
@@ -816,9 +871,13 @@ export default {
     ChromosomalDescriptions,
     DotGraph,
     GeneAsReferenceIdError,
+    ChromosomeAsReferenceIdError,
     SelectorOptionsError,
     IntronicPositionError,
+    PartialSelectorError,
+    OlderTranscripts,
   },
+  mixins: [annotationRelease],
   props: ["descriptionRouter"],
   data: () => ({
     valid: true,
@@ -849,6 +908,25 @@ export default {
     back_translated_open: 1,
     expandedAssemblies: {},
   }),
+  computed: {
+    currentEquivalents() {
+      return this.getEquivalentDescriptions(
+        this.response.equivalent_descriptions,
+      );
+    },
+    olderEquivalents() {
+      return this.getEquivalentDescriptions(
+        this.response.equivalent_descriptions,
+        true,
+      );
+    },
+    currentTranscriptsHeadings() {
+      // E.g., [{assembly: "GRCh38", releases: ["RS_2026_11"]}], newest assembly first.
+      return this.currentReleases(
+        this.currentEquivalents.flatMap((e) => e.descriptions),
+      );
+    },
+  },
   watch: {
     $route() {
       this.run();
@@ -1124,6 +1202,33 @@ export default {
       }
       return false;
     },
+    isChromosomeAsReferenceIdError: function () {
+      if (this.response && this.response.errors) {
+        let errors = this.response.errors;
+        if (
+          errors.length === 1 &&
+          errors[0].code === "ECHROMOSOMEASREFERENCEID" &&
+          errors[0].options
+        ) {
+          return true;
+        }
+      }
+      return false;
+    },
+    isPartialSelectorError: function () {
+      if (this.response && this.response.errors) {
+        let errors = this.response.errors;
+        if (
+          errors.length === 1 &&
+          errors[0].code === "EPARTIALSELECTOR" &&
+          errors[0].options &&
+          errors[0].options.length
+        ) {
+          return true;
+        }
+      }
+      return false;
+    },
     isSelectorOptionsError: function () {
       if (this.response && this.response.errors) {
         let errors = this.response.errors;
@@ -1177,7 +1282,7 @@ export default {
     },
     getMessage: function (message) {
       if (message.details) {
-        if (message.options) {
+        if (Array.isArray(message.options)) {
           return (
             message.details +
             " Choose from: " +
@@ -1244,7 +1349,13 @@ export default {
       ) {
         if (this.response.errors) {
           for (let error of this.response.errors) {
-            if (error.code && error.code == "ERETR") {
+            if (
+              error.code &&
+              (error.code == "ERETR" ||
+                error.code == "EGENEASREFERENCEID" ||
+                error.code == "ECHROMOSOMEASREFERENCEID" ||
+                error.code == "ENOTINASSEMBLY")
+            ) {
               return false;
             }
           }
@@ -1291,7 +1402,8 @@ export default {
         };
       }
     },
-    getEquivalentDescriptions: function (equivalent) {
+    getEquivalentDescriptions: function (equivalent, older = false) {
+      // The current ones, or only those in older NCBI annotation releases (e.g., NM_003002.3).
       var c_s_mapping = {
         c: "Coding",
         n: "Noncoding",
@@ -1301,8 +1413,11 @@ export default {
         if (equivalent[c_s]) {
           let descriptions = [];
           for (let d in equivalent[c_s]) {
-            descriptions.push(equivalent[c_s][d]);
+            if (this.isOlder(equivalent[c_s][d]) === older) {
+              descriptions.push(equivalent[c_s][d]);
+            }
           }
+          if (!descriptions.length) continue;
           c_s_l.push({
             type: c_s_mapping[c_s],
             descriptions: this.sortedEquivalent(descriptions),

@@ -13,6 +13,9 @@ export default createVuetify({
     VTextField: {
       variant: "underlined",
     },
+    VCombobox: {
+      variant: "underlined",
+    },
   },
   theme: {
     themes: {

@@ -1,14 +1,12 @@
 <template>
   <v-container>
-    <v-layout>
-      <v-flex xs12>
-        <h1 class="display-1 mt-10">Mapper</h1>
-        <v-expansion-panels flat hover>
+    <v-row>
+      <v-col xs12>
+        <h1 class="text-headline-large mt-10">Mapper</h1>
+        <v-expansion-panels flat expand-icon="mdi-help" collapse-icon="mdi-help">
           <v-expansion-panel>
-            <v-expansion-panel-header expand-icon="mdi-help" disable-icon-rotate
-              >Map a description to another reference.</v-expansion-panel-header
-            >
-            <v-expansion-panel-content color="grey lighten-5">
+            <v-expansion-panel-title class="text-overline" style="text-transform: none; font-size: 0.8125rem; min-height: 28px; padding: 4px 24px;">Map a description to another reference.</v-expansion-panel-title>
+            <v-expansion-panel-text class="bg-grey-lighten-5">
               <p class="mt-5">
                 The Mapper takes an interpretable description and a reference ID
                 (which is related to the reference ID from the input
@@ -18,17 +16,17 @@
                 filtering procedure is available to handle variants introduced
                 by reference sequence differences.
               </p>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
         <v-sheet elevation="2" class="pa-5 mt-10">
           <v-row>
-            <v-subheader>Map</v-subheader>
+            <div style="margin-bottom: 6px;">Map</div>
           </v-row>
 
           <v-divider></v-divider>
 
-          <v-row class="pl-2 pr-2 mt-1">
+          <v-row class="pl-2 pr-2 mt-3">
             <v-col>
               <v-text-field
                 v-model="description"
@@ -42,12 +40,12 @@
           </v-row>
 
           <v-row class="mt-0">
-            <v-subheader>To</v-subheader>
+            <div style="margin-bottom: 6px;">To</div>
           </v-row>
 
           <v-divider></v-divider>
 
-          <v-row class="pl-2 pr-2 mt-1">
+          <v-row class="pl-2 pr-2 mt-3">
             <v-col cols="12" sm="6" lg="6">
               <v-text-field
                 v-model="reference_id"
@@ -95,11 +93,11 @@
 
           <v-divider></v-divider>
 
-          <v-row class="pl-5 pr-5 mt-5">
+          <v-row class="pl-2 pr-2 mt-5">
             <span class="example-link" @click="setExample()">Example</span>
           </v-row>
 
-          <v-row class="pl-5 pb-5">
+          <v-row class="pl-2 pb-5">
             <v-btn
               class="mt-5"
               color="primary"
@@ -114,12 +112,12 @@
           </v-row>
         </v-sheet>
 
-        <v-overlay :absolute="true" :value="loadingOverlay">
+        <v-overlay contained v-model="loadingOverlay" class="align-center justify-center">
           <div class="text-center">
             <v-progress-circular :size="50" indeterminate></v-progress-circular>
-          </div>
-          <div class="text-center">
-            <v-btn class="mt-5" @click="loadingOverlay = false"> Cancel </v-btn>
+            <div class="mt-5">
+              <v-btn @click="loadingOverlay = false"> Cancel </v-btn>
+            </div>
           </div>
         </v-overlay>
 
@@ -129,7 +127,7 @@
           class="mt-10 mb-0"
           elevation="2"
           prominent
-          tile
+          rounded="0"
           color="green"
           type="success"
         >
@@ -144,13 +142,13 @@
                 }"
               />
             </v-col>
-            <v-col v-if="infoMessages()" class="shrink">
-              <v-tooltip bottom>
-                <template #activator="{ on, attrs }">
+            <v-col v-if="infoMessages()" cols="auto">
+              <v-tooltip location="bottom">
+                <template #activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
+                    v-bind="props"
                     icon
-                    v-on="on"
+                    variant="plain"
                     @click="showCorrections = !showCorrections"
                   >
                     <v-icon>
@@ -168,11 +166,11 @@
           v-if="connectionErrors"
           prominent
           type="error"
-          tile
           elevation="2"
+          rounded="0"
           class="mt-10"
           icon="mdi-network-off-outline"
-          color="grey darken-4"
+          color="grey-darken-4"
         >
           <v-row align="center">
             <v-col class="grow">
@@ -185,26 +183,26 @@
           v-if="response && response.errors"
           prominent
           type="error"
-          tile
           elevation="2"
+          rounded="0"
           class="mt-10 mb-0"
         >
           <v-row align="center">
             <v-col
               v-if="response.source && response.source == 'output'"
-              class="grow overline"
+              class="grow text-uppercase"
               >Unsuccessful mapping</v-col
             >
-            <v-col v-else class="grow overline"
+            <v-col v-else class="grow text-uppercase"
               >Description could not be interpreted
             </v-col>
-            <v-col v-if="infoMessages()" class="shrink">
-              <v-tooltip bottom>
-                <template #activator="{ on, attrs }">
+            <v-col v-if="infoMessages()" cols="auto">
+              <v-tooltip location="bottom">
+                <template #activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
+                    v-bind="props"
                     icon
-                    v-on="on"
+                    variant="plain"
                     @click="showCorrections = !showCorrections"
                   >
                     <v-icon>
@@ -228,9 +226,9 @@
                 v-if="infoMessages() && showCorrections"
                 ref="refCorrections"
                 class="pt-5 pr-10 pb-5 pl-10"
-                color="grey lighten-5"
+                color="grey-lighten-5"
               >
-                <div v-if="correctionsPerformed()" class="overline">
+                <div v-if="correctionsPerformed()" class="label-overline">
                   Input Description
                 </div>
                 <div
@@ -240,20 +238,20 @@
                   {{ inputDescription }}
                 </div>
                 <div v-if="response.infos">
-                  <div class="overline">Corrections / Info Messages</div>
+                  <div class="label-overline">Corrections / Info Messages</div>
                   <v-alert
                     v-for="(info, index) in response.infos"
                     :key="index"
-                    color="light-blue lighten-5"
-                    tile
-                    border="left"
+                    color="light-blue-lighten-5"
+                    rounded="0"
+                    border="start"
                     class="ml-2"
                   >
                     {{ getMessage(info) }}
                   </v-alert>
                 </div>
                 <div v-if="correctionsPerformed() && showCorrections">
-                  <div class="overline">Corrected Description</div>
+                  <div class="label-overline">Corrected Description</div>
                   <div class="ok-description">
                     {{ response.corrected_description }}
                   </div>
@@ -264,15 +262,14 @@
             <v-sheet
               v-if="errorsEncountered()"
               class="pt-10 pr-10 pb-8 pl-10"
-              color="red lighten-5"
+              color="red-lighten-5"
             >
               <v-alert
                 v-for="(error, index) in response.errors"
                 :key="index"
-                color="red lighten-1"
-                tile
-                border="left"
-                dark
+                color="red-lighten-1"
+                rounded="0"
+                border="start"
               >
                 <div v-if="syntaxError()">
                   <SyntaxError :error-model="getSyntaxError()" />
@@ -285,16 +282,16 @@
           </v-sheet>
         </v-expand-transition>
 
-        <v-expansion-panels v-if="response" focusable hover class="mt-10 mb-10">
+        <v-expansion-panels v-if="response" flat class="mt-10 mb-10">
           <v-expansion-panel>
-            <v-expansion-panel-header>Raw Response</v-expansion-panel-header>
-            <v-expansion-panel-content>
+            <template #title>Raw Response</template>
+            <template #text>
               <JsonPretty :summary="response" />
-            </v-expansion-panel-content>
+            </template>
           </v-expansion-panel>
         </v-expansion-panels>
-      </v-flex>
-    </v-layout>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 

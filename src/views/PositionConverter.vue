@@ -1,127 +1,125 @@
 <template>
   <v-container>
-    <v-layout>
-      <v-flex xs12>
-        <h1 class="display-1 mt-10">Position Converter</h1>
+    <v-row>
+      <v-col xs12>
+        <h1 class="text-headline-large mt-10">Position Converter</h1>
         <p>
           Converts reference positions to selector orientated positions and vice
           versa.
         </p>
-        <v-sheet elevation="2" class="mt-10 pa-10">
-          <v-form ref="form" v-model="valid" :lazy-validation="lazy">
-            <v-row>
-              <v-subheader>From</v-subheader>
-            </v-row>
-            <v-divider></v-divider>
-            <v-row class="pl-2 pr-2">
-              <v-col cols="12" sm="6" lg="3">
-                <v-text-field
-                  ref="referenceId"
-                  v-model="referenceId"
-                  :rules="rules"
-                  :label="'Reference ID'"
-                  :hint="'E.g. NC_000001.11'"
-                  :clearable="true"
-                  :error-messages="errorReferenceIdMessage"
-                ></v-text-field>
-              </v-col>
+        <v-sheet elevation="2" class="mt-10 pa-5">
+          <v-row>
+            <div style="margin-bottom: 6px;">From</div>
+          </v-row>
+          <v-divider></v-divider>
+          <v-row class="pl-2 pr-2 mt-3">
+            <v-col cols="12" sm="6" lg="3">
+              <v-text-field
+                ref="referenceId"
+                v-model="referenceId"
+                :rules="rules"
+                :label="'Reference ID'"
+                :hint="'E.g. NC_000001.11'"
+                :clearable="true"
+                :error-messages="errorReferenceIdMessage"
+              ></v-text-field>
+            </v-col>
 
-              <v-col cols="12" sm="6" lg="3">
-                <v-combobox
-                  ref="fromSelectorId"
-                  v-model="fromSelectorId"
-                  :label="'Selector ID'"
-                  :hint="'E.g. NM_001232.3'"
-                  :items="availableSelectors.selectors"
-                  :click="getAvailableSelectors()"
-                  :clearable="true"
-                  :error-messages="errorFromSelectorIdMessage"
-                ></v-combobox>
-              </v-col>
+            <v-col cols="12" sm="6" lg="3">
+              <v-combobox
+                ref="fromSelectorId"
+                v-model="fromSelectorId"
+                :label="'Selector ID'"
+                :hint="'E.g. NM_001232.3'"
+                :items="availableSelectors.selectors"
+                :click="getAvailableSelectors()"
+                :clearable="true"
+                :error-messages="errorFromSelectorIdMessage"
+              ></v-combobox>
+            </v-col>
 
-              <v-col cols="12" sm="6" lg="3">
-                <v-select
-                  v-model="fromCoordinateSystem"
-                  :items="['g', 'c', 'n']"
-                  label="Coordinate system"
-                  :clearable="true"
-                ></v-select>
-              </v-col>
+            <v-col cols="12" sm="6" lg="3">
+              <v-combobox
+                v-model="fromCoordinateSystem"
+                :items="['g', 'c', 'n']"
+                label="Coordinate system"
+                :clearable="true"
+              ></v-combobox>
+            </v-col>
 
-              <v-col cols="12" sm="6" lg="3">
-                <v-text-field
-                  ref="position"
-                  v-model="position"
-                  :rules="rules"
-                  :label="'Position'"
-                  :hint="'E.g. 100'"
-                  :error-messages="errorPositionMessage"
-                  :clearable="true"
-                ></v-text-field>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-subheader>To</v-subheader>
-            </v-row>
-            <v-divider></v-divider>
-            <v-row class="pl-2 pr-2">
-              <v-col cols="12" sm="6" lg="3">
-                <v-combobox
-                  v-model="toSelectorId"
-                  :label="'Selector ID'"
-                  :hint="'E.g. NM_001232.3'"
-                  :items="availableSelectors.selectors"
-                  :click="getAvailableSelectors()"
-                  :clearable="true"
-                  :error-messages="errorToSelectorIdMessage"
-                ></v-combobox>
-              </v-col>
+            <v-col cols="12" sm="6" lg="3">
+              <v-text-field
+                ref="position"
+                v-model="position"
+                :rules="rules"
+                :label="'Position'"
+                :hint="'E.g. 100'"
+                :error-messages="errorPositionMessage"
+                :clearable="true"
+              ></v-text-field>
+            </v-col>
+          </v-row>
 
-              <v-col cols="12" sm="6" lg="3">
-                <v-select
-                  v-model="toCoordinateSystem"
-                  :items="['g', 'c', 'n']"
-                  :clearable="true"
-                  label="Coordinate system"
-                ></v-select>
-              </v-col>
-            </v-row>
-            <v-row class="mt--10">
-              <v-col>
-                <v-switch
-                  v-model="includeOverlapping"
-                  label="Include overlapping selectors"
-                  color="primary"
-                ></v-switch>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col>
-                <v-menu transition="slide-x-transition">
-                  <template #activator="{ on, attrs }">
-                    <span
-                      class="example-link"
-                      color="success"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
-                      Examples
-                    </span>
-                  </template>
-                  <v-list>
-                    <v-list-item v-for="(example, i) in examples" :key="i" link>
-                      <v-list-item-title
-                        color="success"
-                        @click.prevent="setExample(example.fields)"
-                        >{{ example.item }}</v-list-item-title
-                      >
-                    </v-list-item>
-                  </v-list>
-                </v-menu>
-              </v-col>
-            </v-row>
-          </v-form>
-          <v-row class="pl-3">
+          <v-row class="mt-0">
+            <div style="margin-bottom: 6px;">To</div>
+          </v-row>
+          <v-divider></v-divider>
+          <v-row class="pl-2 pr-2 mt-3">
+            <v-col cols="12" sm="6" lg="3">
+              <v-combobox
+                v-model="toSelectorId"
+                :label="'Selector ID'"
+                :hint="'E.g. NM_001232.3'"
+                :items="availableSelectors.selectors"
+                :click="getAvailableSelectors()"
+                :clearable="true"
+                :error-messages="errorToSelectorIdMessage"
+              ></v-combobox>
+            </v-col>
+
+            <v-col cols="12" sm="6" lg="3">
+              <v-combobox
+                v-model="toCoordinateSystem"
+                :items="['g', 'c', 'n']"
+                :clearable="true"
+                label="Coordinate system"
+              ></v-combobox>
+            </v-col>
+          </v-row>
+
+          <v-divider></v-divider>
+
+          <v-row class="pl-2 pr-2 mt-0 mb-0">
+            <v-col>
+              <v-switch
+                v-model="includeOverlapping"
+                label="Include overlapping selectors"
+                color="primary"
+              ></v-switch>
+            </v-col>
+          </v-row>
+
+          <v-divider></v-divider>
+
+          <v-row class="pl-2 pr-2 mt-5">
+            <v-menu transition="slide-x-transition">
+              <template #activator="{ props }">
+                <span class="example-link" color="success" v-bind="props">
+                  Examples
+                </span>
+              </template>
+              <v-list>
+                <v-list-item v-for="(example, i) in examples" :key="i" link>
+                  <v-list-item-title
+                    color="success"
+                    @click.prevent="setExample(example.fields)"
+                    >{{ example.item }}</v-list-item-title
+                  >
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </v-row>
+          <v-row class="pl-2 pb-5">
             <v-btn
               ref="convert"
               class="mt-5"
@@ -145,12 +143,12 @@
           </v-row>
         </v-sheet>
 
-        <v-overlay :absolute="true" :value="loadingOverlay">
+        <v-overlay contained v-model="loadingOverlay" class="align-center justify-center">
           <div class="text-center">
             <v-progress-circular :size="50" indeterminate></v-progress-circular>
-          </div>
-          <div class="text-center">
-            <v-btn class="mt-5" @click="loadingOverlay = false"> Cancel </v-btn>
+            <div class="mt-5">
+              <v-btn @click="loadingOverlay = false"> Cancel </v-btn>
+            </div>
           </div>
         </v-overlay>
 
@@ -160,7 +158,7 @@
           class="mt-10 mb-0"
           elevation="2"
           prominent
-          tile
+          rounded="0"
           type="success"
         >
           <v-row align="center">
@@ -169,14 +167,14 @@
                 converted_description
               }}</span>
             </v-col>
-            <v-col class="shrink">
-              <v-tooltip bottom>
-                <template #activator="{ on, attrs }">
+            <v-col cols="auto">
+              <v-tooltip location="bottom">
+                <template #activator="{ props }">
                   <v-btn
-                    v-clipboard="converted_description"
-                    v-bind="attrs"
+                    v-bind="props"
                     icon
-                    v-on="on"
+                    variant="plain"
+                    @click="copyToClipboard(converted_description)"
                   >
                     <v-icon>mdi-content-copy</v-icon>
                   </v-btn>
@@ -184,13 +182,13 @@
                 <span>Copy</span>
               </v-tooltip>
             </v-col>
-            <v-col v-if="correctionsPerformed()" class="shrink">
-              <v-tooltip bottom>
-                <template #activator="{ on, attrs }">
+            <v-col v-if="correctionsPerformed()" cols="auto">
+              <v-tooltip location="bottom">
+                <template #activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
+                    v-bind="props"
                     icon
-                    v-on="on"
+                    variant="plain"
                     @click="showCorrections = !showCorrections"
                   >
                     <v-icon>
@@ -208,11 +206,11 @@
           v-if="connectionErrors"
           prominent
           type="error"
-          tile
           elevation="2"
+          rounded="0"
           class="mt-10"
           icon="mdi-network-off-outline"
-          color="grey darken-4"
+          color="grey-darken-4"
         >
           <v-row align="center">
             <v-col class="grow">
@@ -225,21 +223,21 @@
           v-if="errorsEncountered()"
           prominent
           type="error"
-          tile
           elevation="2"
+          rounded="0"
           class="mt-10 mb-0"
         >
           <v-row align="center">
-            <v-col class="grow overline"
+            <v-col class="grow text-uppercase"
               >Conversion could not be performed</v-col
             >
-            <v-col v-if="correctionsPerformed()" class="shrink">
-              <v-tooltip bottom>
-                <template #activator="{ on, attrs }">
+            <v-col v-if="correctionsPerformed()" cols="auto">
+              <v-tooltip location="bottom">
+                <template #activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
+                    v-bind="props"
                     icon
-                    v-on="on"
+                    variant="plain"
                     @click="showCorrections = !showCorrections"
                   >
                     <v-icon>
@@ -265,15 +263,15 @@
                 v-if="correctionsPerformed() && showCorrections"
                 ref="refCorrections"
                 class="pt-5 pr-10 pb-5 pl-10"
-                color="grey lighten-5"
+                color="grey-lighten-5"
               >
-                <div class="overline">Corrections</div>
+                <div class="label-overline">Corrections</div>
                 <v-alert
                   v-for="(info, index) in response.infos"
                   :key="index"
-                  color="light-blue lighten-5"
-                  tile
-                  border="left"
+                  color="light-blue-lighten-5"
+                  rounded="0"
+                  border="start"
                   class="ml-2"
                 >
                   {{ getMessage(info) }}
@@ -283,15 +281,14 @@
             <v-sheet
               v-if="errorsEncountered()"
               class="pt-10 pr-10 pb-8 pl-10"
-              color="red lighten-5"
+              color="red-lighten-5"
             >
               <v-alert
                 v-for="(error, index) in errorMessages"
                 :key="index"
-                color="red lighten-1"
-                tile
-                border="left"
-                dark
+                color="red-lighten-1"
+                rounded="0"
+                border="start"
               >
                 <div v-if="error.code == 'EPOSITIONSYNTAX'">
                   <SyntaxError :error-model="error" />
@@ -306,58 +303,53 @@
 
         <v-expansion-panels
           v-if="response && response.overlap"
-          focusable
-          hover
+          rounded="0"
           class="mt-5 mb-5"
-          tile
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline"
-              >Overlapping selectors</v-expansion-panel-header
+            <template #title
+              ><span class="text-uppercase">Overlapping selectors</span></template
             >
-            <v-expansion-panel-content class="pt-5">
-              <div v-for="(values, c_s) in response.overlap" :key="c_s">
-                <v-subheader v-if="c_s == 'c'" class="overline"
-                  >Coding</v-subheader
-                >
-                <v-subheader v-else-if="c_s == 'n'" class="overline"
-                  >Noncoding</v-subheader
-                >
-                <v-subheader v-else-if="c_s == 'g'" class="overline"
-                  >Genomic</v-subheader
-                >
-                <v-subheader v-else class="overline"> {{ c_s }} </v-subheader>
-                <v-sheet v-for="(overlap_model, index) in values" :key="index">
-                  <v-hover v-slot="{ hover }">
-                    <v-sheet
-                      :color="hover ? 'grey lighten-3' : ''"
-                      class="pa-2 ma-1"
-                    >
-                      <Description
-                        :description="
-                          modelToDescription(overlap_model['description'])
-                        "
-                        :css_class="'ok-description'"
-                      />
-                    </v-sheet>
-                  </v-hover>
-                  <v-divider v-if="index != values.length - 1"></v-divider>
-                </v-sheet>
+            <template #text>
+              <div class="pt-5">
+                <div v-for="(values, c_s) in response.overlap" :key="c_s">
+                  <div v-if="c_s == 'c'" class="label-overline">Coding</div>
+                  <div v-else-if="c_s == 'n'" class="label-overline">Noncoding</div>
+                  <div v-else-if="c_s == 'g'" class="label-overline">Genomic</div>
+                  <div v-else class="label-overline"> {{ c_s }} </div>
+                  <v-sheet v-for="(overlap_model, index) in values" :key="index">
+                    <v-hover v-slot="{ isHovering, props }">
+                      <v-sheet
+                        v-bind="props"
+                        :color="isHovering ? 'grey-lighten-3' : ''"
+                        class="pa-2 ma-1"
+                      >
+                        <Description
+                          :description="
+                            modelToDescription(overlap_model['description'])
+                          "
+                          :css_class="'ok-description'"
+                        />
+                      </v-sheet>
+                    </v-hover>
+                    <v-divider v-if="index != values.length - 1"></v-divider>
+                  </v-sheet>
+                </div>
               </div>
-            </v-expansion-panel-content>
+            </template>
           </v-expansion-panel>
         </v-expansion-panels>
 
-        <v-expansion-panels v-if="response" focusable hover class="mt-10 mb-10">
+        <v-expansion-panels v-if="response" flat class="mt-10 mb-10">
           <v-expansion-panel>
-            <v-expansion-panel-header>Raw Response</v-expansion-panel-header>
-            <v-expansion-panel-content>
+            <template #title>Raw Response</template>
+            <template #text>
               <JsonPretty :summary="response" />
-            </v-expansion-panel-content>
+            </template>
           </v-expansion-panel>
         </v-expansion-panels>
-      </v-flex>
-    </v-layout>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 
@@ -377,7 +369,6 @@ export default {
   mixins: [DescriptionModel],
   data: () => ({
     valid: true,
-    lazy: false,
 
     referenceId: "",
     fromSelectorId: "",
@@ -580,7 +571,7 @@ export default {
                   this.response.converted_model,
                 );
                 this.$nextTick(() => {
-                  this.$vuetify.goTo(this.$refs.successAlert, this.options);
+                  this.$refs.successAlert.$el.scrollIntoView({ behavior: 'smooth' });
                 });
               }
             }
@@ -745,6 +736,9 @@ export default {
       }
 
       return params;
+    },
+    copyToClipboard(text) {
+      navigator.clipboard.writeText(text);
     },
   },
 };

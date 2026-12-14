@@ -1,19 +1,18 @@
 <template>
   <v-container>
-    <v-layout>
-      <v-flex xs12>
-        <h1 class="display-1 mt-10">About Mutalyzer</h1>
-        <!-- <p class="mt-5">Website version: {{ version }}</p> -->
+    <v-row>
+      <v-col xs12>
+        <h1 class="text-h3 mt-10">About Mutalyzer</h1>
         <p class="mt-5">Version: {{ mutalyzer_version }}</p>
 
-        <h1 class="display-1">Contact</h1>
+        <h1 class="text-h3">Contact</h1>
         <p class="mt-5">
           If you have a private question or a security related issue to discuss,
           please use the private address
           <a href="mailto: info@mutalyzer.nl">info@mutalyzer.nl</a>.
         </p>
 
-        <h1 class="display-1">Cite us</h1>
+        <h1 class="text-h3">Cite us</h1>
         <p class="mt-5">
           Please mention
           <a href="https://pubmed.ncbi.nlm.nih.gov/33538839/"
@@ -38,7 +37,7 @@
           >).
         </p>
 
-        <h1 class="display-1">Funding</h1>
+        <h1 class="text-h3">Funding</h1>
         <p class="mt-5">
           This project was supported by the Fair Genomes project as financed in
           the Personalised Medicine program from the the Netherlands
@@ -50,7 +49,7 @@
           >.
         </p>
 
-        <h1 class="display-1">Recommended by</h1>
+        <h1 class="text-h3">Recommended by</h1>
         <v-row class="mt-5">
           <v-col>
             <a
@@ -79,8 +78,8 @@
             /></a>
           </v-col>
         </v-row>
-      </v-flex>
-    </v-layout>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 
@@ -91,11 +90,6 @@ export default {
     mutalyzer_version: "N/A",
     api_version: "N/A",
   }),
-  computed: {
-    version() {
-      return process.env.VUE_APP_VERSION;
-    },
-  },
   created: function () {
     this.mutalyzerVersion();
   },
@@ -103,7 +97,6 @@ export default {
     mutalyzerVersion: function () {
       MutalyzerService.version().then((response) => {
         if (response.data) {
-          console.log();
           this.mutalyzer_version = response.data.mutalyzer;
           this.api_version = response.data.api;
         }

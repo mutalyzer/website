@@ -334,3 +334,11 @@ code {
 .v-expansion-panel-text__wrapper {
   padding-top: 4px;
 }
+
+.label-overline {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1666667em;
+  text-transform: uppercase;
+  line-height: 2rem;
+}

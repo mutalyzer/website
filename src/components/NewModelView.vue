@@ -105,8 +105,6 @@
 </template>
 
 <script>
-import Vue from "vue";
-
 export default {
   name: "NewModelView",
   props: {
@@ -187,28 +185,12 @@ export default {
       return "description";
     },
     setHovers: function (path) {
-      console.log("setHovers");
-      // this.hovers[path] = true;
-      Vue.set(this.hovers, path, true);
-      // this.descriptionClasses[path] = this.getDescriptionClass(path);
-      Vue.set(this.descriptionClasses, path, this.getDescriptionClass(path));
-      console.log("path:", path);
-      console.log("hovers:", this.hovers);
-      console.log("hovers[path]:", this.hovers[path]);
-      console.log("class:", this.descriptionClasses[path]);
-      console.log("descriptionClasses:", this.descriptionClasses);
+      this.hovers[path] = true;
+      this.descriptionClasses[path] = this.getDescriptionClass(path);
     },
     resetHovers: function (path) {
-      console.log("resetHovers", path);
-      Vue.set(this.hovers, path, false);
-      // this.hovers[path] = false;
-      Vue.set(this.descriptionClasses, path, this.getDescriptionClass(path));
-      // this.descriptionClasses[path] = this.getDescriptionClass(path);
-      console.log("path:", path);
-      console.log("hovers:", this.hovers);
-      console.log("hovers[path]:", this.hovers[path]);
-      console.log("class:", this.descriptionClasses[path]);
-      console.log("descriptionClasses:", this.descriptionClasses);
+      this.hovers[path] = false;
+      this.descriptionClasses[path] = this.getDescriptionClass(path);
     },
   },
 };

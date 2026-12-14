@@ -1,24 +1,24 @@
 <template>
   <v-container>
-    <v-layout>
-      <v-flex xs12>
-        <h1 class="display-1 mt-10">Algebra</h1>
+    <v-row>
+      <v-col xs12>
+        <h1 class="text-headline-large mt-10">Algebra</h1>
         <p>Compute the relation between variants.</p>
         <v-sheet elevation="2" class="mt-10">
-          <v-sheet class="pl-10 pt-5 pb-5 pr-10" color="light-blue lighten-5">
-            <v-row>
-              <strong class="overline">{{ getTitleText() }}</strong>
+          <v-sheet class="pl-10 pt-2 pb-2 pr-10" color="light-blue-lighten-5">
+            <v-row align="center">
+              <span class="label-overline">{{ getTitleText() }}</span>
               <v-spacer></v-spacer>
-              <v-menu open-on-hover bottom left content-class="elevation-2">
-                <template #activator="{ on, attrs }">
-                  <v-btn color="blue" icon v-bind="attrs" v-on="on">
+              <v-menu open-on-hover content-class="elevation-2">
+                <template #activator="{ props }">
+                  <v-btn color="blue" icon variant="plain" v-bind="props">
                     <v-icon>mdi-dots-vertical</v-icon>
                   </v-btn>
                 </template>
 
                 <v-list>
                   <v-list-item class="text-right">
-                    <v-btn small text color="primary" @click="switchMode()">{{
+                    <v-btn size="small" variant="text" color="primary" @click="switchMode()">{{
                       getSwitchText()
                     }}</v-btn>
                   </v-list-item>
@@ -27,7 +27,7 @@
             </v-row>
           </v-sheet>
           <v-sheet class="pa-5">
-            <v-form ref="form" v-model="valid" :lazy-validation="lazy">
+            <v-form ref="form" v-model="valid">
               <v-row v-if="mode == 'sequence'" class="pl-2 pr-2">
                 <v-col cols="12">
                   <v-text-field
@@ -107,11 +107,11 @@
                 </v-col>
               </v-row>
 
-              <v-row class="pl-5 pr-5">
+              <v-row class="pl-2 pr-2">
                 <span class="example-link" @click="setExample()">Example</span>
               </v-row>
             </v-form>
-            <v-row class="pl-5 pr-5 mt-5 mb-5">
+            <v-row class="pl-2 pr-2 mt-5 mb-5">
               <v-btn
                 ref="convert"
                 class="mt-5"
@@ -128,12 +128,12 @@
           </v-sheet>
         </v-sheet>
 
-        <v-overlay :absolute="true" :value="loadingOverlay">
+        <v-overlay contained v-model="loadingOverlay" class="align-center justify-center">
           <div class="text-center">
             <v-progress-circular :size="50" indeterminate></v-progress-circular>
-          </div>
-          <div class="text-center">
-            <v-btn class="mt-5" @click="loadingOverlay = false"> Cancel </v-btn>
+            <div class="mt-5">
+              <v-btn @click="loadingOverlay = false"> Cancel </v-btn>
+            </div>
           </div>
         </v-overlay>
 
@@ -143,7 +143,7 @@
           class="mt-10 mb-0"
           elevation="2"
           prominent
-          tile
+          rounded="0"
           :color="'green'"
           type="success"
         >
@@ -154,12 +154,12 @@
           v-if="response && response.errors"
           prominent
           type="error"
-          tile
+          rounded="0"
           elevation="2"
           class="mt-10 mb-0"
         >
           <v-row align="center">
-            <v-col class="grow overline"
+            <v-col class="grow text-uppercase"
               >Comparison could not be performed</v-col
             >
           </v-row>
@@ -169,17 +169,16 @@
           v-if="errorsEncountered()"
           class="pt-10 pr-10 pb-8 pl-10 mb-10"
           elevation="2"
-          color="red lighten-5"
+          color="red-lighten-5"
         >
           <div v-for="(errors, key) in response.errors" :key="key">
-            <div class="overline">{{ key }}</div>
+            <div class="text-uppercase">{{ key }}</div>
             <v-alert
               v-for="(error, index) in errors"
               :key="index"
-              color="red lighten-1"
-              tile
-              border="left"
-              dark
+              color="red-lighten-1"
+              rounded="0"
+              border="start"
             >
               <div>
                 {{ getMessage(error) }}
@@ -199,77 +198,75 @@
               response.view_lhs_supremal ||
               response.view_rhs_supremal)
           "
-          focusable
-          hover
           class="mt-5 mb-10"
-          tile
+          rounded="0"
         >
           <v-expansion-panel>
-            <v-expansion-panel-header class="overline"
-              >Details</v-expansion-panel-header
-            >
-            <v-expansion-panel-content class="pt-5">
-              <div v-if="response.ref_seq">
-                <div class="overline">Reference Sequence</div>
-                <div class="sequence">
-                  {{ response.ref_seq }}
+            <template #title><span class="text-uppercase">Details</span></template>
+            <template #text>
+              <div class="pt-5">
+                <div v-if="response.ref_seq">
+                  <div class="label-overline">Reference Sequence</div>
+                  <div class="sequence">
+                    {{ response.ref_seq }}
+                  </div>
+                </div>
+                <div v-if="response.lhs_seq">
+                  <div class="label-overline">LHS Sequence</div>
+                  <div class="sequence">
+                    {{ response.lhs_seq }}
+                  </div>
+                </div>
+                <div v-if="response.lhs_seq">
+                  <div class="label-overline">RHS Sequence</div>
+                  <div class="sequence">
+                    {{ response.rhs_seq }}
+                  </div>
+                </div>
+                <div v-if="response.supremal_lhs">
+                  <div class="label-overline">LHS Supremal Representation</div>
+                  <Description
+                    :description="response.supremal_lhs.hgvs"
+                    :css_class="'ok-description-link'"
+                    :to_name="'Normalizer'"
+                    :to_params="{ descriptionRouter: response.supremal_lhs.hgvs }"
+                    :to_query="getParams()"
+                  />
+                  <Description
+                    :description="response.supremal_lhs.spdi"
+                    :css_class="'ok-description'"
+                  />
+                </div>
+                <div v-if="response.supremal_rhs">
+                  <div class="label-overline">RHS Supremal Representation</div>
+                  <Description
+                    :description="response.supremal_rhs.hgvs"
+                    :css_class="'ok-description-link'"
+                    :to_name="'Normalizer'"
+                    :to_params="{ descriptionRouter: response.supremal_rhs.hgvs }"
+                    :to_query="getParams()"
+                  />
+                  <Description
+                    :description="response.supremal_rhs.spdi"
+                    :css_class="'ok-description'"
+                  />
+                </div>
+                <div v-if="response.view_lhs_supremal" class="mt-5">
+                  <div class="label-overline">LHS Supremal Variant Overview</div>
+                  <ViewVariantsCore
+                    :view="response.view_lhs_supremal"
+                    :d_id="'lhs_supremal'"
+                  />
+                </div>
+                <div v-if="response.view_rhs_supremal" class="mt-5">
+                  <div class="label-overline">RHS Supremal Variant Overview</div>
+                  <ViewVariantsCore
+                    :view="response.view_rhs_supremal"
+                    :d_id="'rhs_supremal'"
+                  />
                 </div>
               </div>
-              <div v-if="response.lhs_seq">
-                <div class="overline">LHS Sequence</div>
-                <div class="sequence">
-                  {{ response.lhs_seq }}
-                </div>
-              </div>
-              <div v-if="response.lhs_seq">
-                <div class="overline">RHS Sequence</div>
-                <div class="sequence">
-                  {{ response.rhs_seq }}
-                </div>
-              </div>
-              <div v-if="response.supremal_lhs">
-                <div class="overline">LHS Supremal Representation</div>
-                <Description
-                  :description="response.supremal_lhs.hgvs"
-                  :css_class="'ok-description-link'"
-                  :to_name="'Normalizer'"
-                  :to_params="{ descriptionRouter: response.supremal_lhs.hgvs }"
-                  :to_query="getParams()"
-                />
-                <Description
-                  :description="response.supremal_lhs.spdi"
-                  :css_class="'ok-description'"
-                />
-              </div>
-              <div v-if="response.supremal_rhs">
-                <div class="overline">RHS Supremal Representation</div>
-                <Description
-                  :description="response.supremal_rhs.hgvs"
-                  :css_class="'ok-description-link'"
-                  :to_name="'Normalizer'"
-                  :to_params="{ descriptionRouter: response.supremal_rhs.hgvs }"
-                  :to_query="getParams()"
-                />
-                <Description
-                  :description="response.supremal_rhs.spdi"
-                  :css_class="'ok-description'"
-                />
-              </div>
-              <div v-if="response.view_lhs_supremal" class="mt-5">
-                <div class="overline">LHS Supremal Variant Overview</div>
-                <ViewVariantsCore
-                  :view="response.view_lhs_supremal"
-                  :d_id="'lhs_supremal'"
-                />
-              </div>
-              <div v-if="response.view_rhs_supremal" class="mt-5">
-                <div class="overline">RHS Supremal Variant Overview</div>
-                <ViewVariantsCore
-                  :view="response.view_rhs_supremal"
-                  :d_id="'rhs_supremal'"
-                />
-              </div>
-            </v-expansion-panel-content>
+            </template>
           </v-expansion-panel>
         </v-expansion-panels>
 
@@ -277,11 +274,11 @@
           v-if="connectionErrors"
           prominent
           type="error"
-          tile
+          rounded="0"
           elevation="2"
           class="mt-10"
           icon="mdi-network-off-outline"
-          color="grey darken-4"
+          color="grey-darken-4"
         >
           <v-row align="center">
             <v-col class="grow">
@@ -290,16 +287,16 @@
           </v-row>
         </v-alert>
 
-        <v-expansion-panels v-if="response" focusable hover class="mt-10 mb-10">
+        <v-expansion-panels v-if="response" flat class="mt-10 mb-10">
           <v-expansion-panel>
-            <v-expansion-panel-header>Raw Response</v-expansion-panel-header>
-            <v-expansion-panel-content>
+            <template #title>Raw Response</template>
+            <template #text>
               <JsonPretty :summary="response" />
-            </v-expansion-panel-content>
+            </template>
           </v-expansion-panel>
         </v-expansion-panels>
-      </v-flex>
-    </v-layout>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 
@@ -317,7 +314,6 @@ export default {
   },
   data: () => ({
     valid: true,
-    lazy: false,
 
     mode: "hgvs",
 

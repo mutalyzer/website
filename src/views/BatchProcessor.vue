@@ -1,16 +1,13 @@
 <template>
   <v-container>
-    <v-layout>
-      <v-flex xs12>
-        <h1 class="display-1 mt-10">Batch Processor</h1>
+    <v-row>
+      <v-col xs12>
+        <h1 class="text-headline-large mt-10">Batch Processor</h1>
 
-        <v-expansion-panels flat hover>
+        <v-expansion-panels flat expand-icon="mdi-help" collapse-icon="mdi-help">
           <v-expansion-panel>
-            <v-expansion-panel-header expand-icon="mdi-help" disable-icon-rotate
-              >Process up to 50 descriptions with the
-              Normalizer.</v-expansion-panel-header
-            >
-            <v-expansion-panel-content color="grey lighten-5">
+            <v-expansion-panel-title class="text-overline" style="text-transform: none; font-size: 0.8125rem; min-height: 28px; padding: 4px 24px;">Process up to 50 descriptions with the Normalizer.</v-expansion-panel-title>
+            <v-expansion-panel-text class="bg-grey-lighten-5">
               <h4 class="mt-5">Input file format</h4>
               <p>
                 The Batch Processor accepts a <b>tab</b> delimited file as
@@ -19,9 +16,9 @@
                 that empty lines are removed from the batch input file and that
                 no header-row is accepted.
               </p>
-              <v-btn class="mb-5" depressed @click="getInputFileExample">
+              <v-btn class="mb-5" @click="getInputFileExample">
                 Download Input File Example
-                <v-icon right dark> mdi-file-download </v-icon>
+                <v-icon>mdi-file-download</v-icon>
               </v-btn>
               <h4>Output file format</h4>
               <p>
@@ -38,43 +35,41 @@
                 mentioned in the second column of the input file or to the only
                 MANE transcript present in the reference sequence.
               </p>
-              <v-simple-table>
-                <template #default>
-                  <thead>
-                    <tr>
-                      <th
-                        v-for="item in getHeaderRow()[0]"
-                        :key="item"
-                        class="text-left"
-                      >
-                        <v-tooltip bottom>
-                          <template #activator="{ on, attrs }">
-                            <span v-bind="attrs" v-on="on">{{ item }}</span>
-                          </template>
-                          <span>{{ getHeaderTooltip(item) }}</span>
-                        </v-tooltip>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="(row, i) in getExampleRows()" :key="i">
-                      <td v-for="(item, j) in row" :key="j">
-                        <v-tooltip bottom>
-                          <template #activator="{ on, attrs }">
-                            <span v-bind="attrs" v-on="on">{{ item }}</span>
-                          </template>
-                          <span>{{ getRowTooltip(row, i, item, j) }}</span>
-                        </v-tooltip>
-                      </td>
-                    </tr>
-                  </tbody>
-                </template>
-              </v-simple-table>
-              <v-btn class="mt-5 mb-5" depressed @click="getOutputFileExample">
+              <v-table>
+                <thead>
+                  <tr>
+                    <th
+                      v-for="item in getHeaderRow()[0]"
+                      :key="item"
+                      class="text-left"
+                    >
+                      <v-tooltip location="bottom">
+                        <template #activator="{ props }">
+                          <span v-bind="props">{{ item }}</span>
+                        </template>
+                        <span>{{ getHeaderTooltip(item) }}</span>
+                      </v-tooltip>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(row, i) in getExampleRows()" :key="i">
+                    <td v-for="(item, j) in row" :key="j">
+                      <v-tooltip location="bottom">
+                        <template #activator="{ props }">
+                          <span v-bind="props">{{ item }}</span>
+                        </template>
+                        <span>{{ getRowTooltip(row, i, item, j) }}</span>
+                      </v-tooltip>
+                    </td>
+                  </tr>
+                </tbody>
+              </v-table>
+              <v-btn class="mt-5 mb-5" @click="getOutputFileExample">
                 Download Output File Example
-                <v-icon right dark> mdi-file-download </v-icon>
+                <v-icon>mdi-file-download</v-icon>
               </v-btn>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
@@ -100,12 +95,12 @@
           v-if="!validVariantsNumber"
           prominent
           type="error"
-          tile
+          rounded="0"
           elevation="2"
           class="mt-10 mb-0"
         >
           <v-row align="center">
-            <v-col class="grow overline"
+            <v-col class="grow text-uppercase"
               >A maximum number of 50 variant descriptions are supported.</v-col
             >
           </v-row>
@@ -119,7 +114,7 @@
           </p>
           <p v-if="done">Done processing file '{{ filePath.name }}'!</p>
 
-          <v-progress-linear :value="progressValue"></v-progress-linear>
+          <v-progress-linear :model-value="progressValue"></v-progress-linear>
 
           <v-btn
             v-if="!showDetails"
@@ -139,7 +134,7 @@
           </v-btn>
           <v-btn v-if="done" class="ml-5 mt-5" color="primary" @click="getCsv">
             Download Output File
-            <v-icon right dark> mdi-file-download </v-icon>
+            <v-icon>mdi-file-download</v-icon>
           </v-btn>
           <v-btn
             v-if="done"
@@ -172,18 +167,17 @@
               class="mt-5 mb-0"
               elevation="2"
               prominent
-              tile
+              rounded="0"
               :color="getNormalizedColor(variant)"
               type="success"
             >
               <v-row align="center">
                 <v-col class="grow">
-                  <v-tooltip bottom>
-                    <template #activator="{ on, attrs }">
+                  <v-tooltip location="bottom">
+                    <template #activator="{ props }">
                       <span
                         style="font-family: monospace"
-                        v-bind="attrs"
-                        v-on="on"
+                        v-bind="props"
                       >
                         {{ variant.response.normalized_description }}
                       </span>
@@ -197,14 +191,14 @@
                     <span v-else>Same as the input description</span>
                   </v-tooltip>
                 </v-col>
-                <v-col class="shrink">
-                  <v-tooltip bottom>
-                    <template #activator="{ on, attrs }">
+                <v-col cols="auto">
+                  <v-tooltip location="bottom">
+                    <template #activator="{ props }">
                       <v-btn
-                        v-clipboard="variant.response.normalized_description"
-                        v-bind="attrs"
+                        v-bind="props"
                         icon
-                        v-on="on"
+                        variant="plain"
+                        @click="copyToClipboard(variant.response.normalized_description)"
                       >
                         <v-icon>mdi-content-copy</v-icon>
                       </v-btn>
@@ -219,11 +213,11 @@
               v-if="variant.error"
               prominent
               type="error"
-              tile
+              rounded="0"
               elevation="2"
               class="mt-5"
               icon="mdi-network-off-outline"
-              color="grey darken-4"
+              color="grey-darken-4"
             >
               <v-row align="center">
                 <v-col class="grow">
@@ -236,12 +230,12 @@
               v-if="variant.response && variant.response.errors"
               prominent
               type="error"
-              tile
+              rounded="0"
               elevation="2"
               class="mt-5 mb-0"
             >
               <v-row align="center">
-                <v-col class="grow overline"
+                <v-col class="grow text-uppercase"
                   >Description could not be interpreted</v-col
                 >
               </v-row>
@@ -251,14 +245,13 @@
               v-if="variant.response && variant.response.errors"
               elevation="2"
             >
-              <v-sheet class="pt-10 pr-10 pb-8 pl-10" color="red lighten-5">
+              <v-sheet class="pt-10 pr-10 pb-8 pl-10" color="red-lighten-5">
                 <v-alert
                   v-for="(error, index_errors) in variant.response.errors"
                   :key="index_errors"
-                  color="red lighten-1"
-                  tile
-                  border="left"
-                  dark
+                  color="red-lighten-1"
+                  rounded="0"
+                  border="start"
                 >
                   {{ getMessage(error) }}
                 </v-alert>
@@ -266,13 +259,12 @@
             </v-sheet>
           </v-sheet>
         </div>
-      </v-flex>
-    </v-layout>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 
 <script>
-import Vue from "vue";
 import MutalyzerService from "../services/MutalyzerService.js";
 
 export default {
@@ -335,13 +327,13 @@ export default {
         MutalyzerService.normalizeHgvs(variant.input)
           .then((response) => {
             if (response.data) {
-              Vue.set(variant, "response", response.data);
+              variant.response = response.data;
 
               let dna_c = this.getDnaC(variant);
               if (dna_c && dna_c != "N/A") {
                 MutalyzerService.normalizeHgvs(dna_c)
                   .then((response) => {
-                    Vue.set(variant, "dna_c", response.data);
+                    variant.dna_c = response.data;
                     this.updateStatus();
                   })
                   .catch(() => {
@@ -359,7 +351,7 @@ export default {
                 error.response.data &&
                 error.response.data.custom
               ) {
-                Vue.set(variant, "response", error.response.data.custom);
+                variant.response = error.response.data.custom;
               } else {
                 variant.error = {
                   details: "Some response error occured.",
@@ -747,6 +739,9 @@ export default {
         return message.details + " (" + message.code + ")";
       }
       return message;
+    },
+    copyToClipboard(text) {
+      navigator.clipboard.writeText(text);
     },
   },
 };

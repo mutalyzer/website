@@ -4,7 +4,7 @@
       <!-- Reference Sequence -->
       <div v-if="protein.reference" class="sequence-section">
         <div class="sequence-header">
-          <span class="text-uppercase">AFFECTED PROTEIN REFERENCE SEQUENCE</span>
+          <span class="label-overline">AFFECTED PROTEIN REFERENCE SEQUENCE</span>
           <v-tooltip location="bottom">
             <template #activator="{ props }">
               <v-btn
@@ -50,7 +50,7 @@
       <!-- Predicted Sequence -->
       <div v-if="protein.predicted" class="sequence-section">
         <div class="sequence-header">
-          <span class="text-uppercase">AFFECTED PROTEIN PREDICTED SEQUENCE</span>
+          <span class="label-overline">AFFECTED PROTEIN PREDICTED SEQUENCE</span>
           <v-tooltip location="bottom">
             <template #activator="{ props }">
               <v-btn
