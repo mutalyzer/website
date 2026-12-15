@@ -1,9 +1,9 @@
 <template>
   <div>
-    <v-btn v-if="!tooComplex()" icon color="primary" @click="getSvg">
+    <v-btn v-if="!tooComplex()" icon variant="text" color="primary" @click="getSvg">
       <v-icon>mdi-download</v-icon>
     </v-btn>
-    <v-btn v-if="!tooComplex()" icon color="primary" @click="resetGraph">
+    <v-btn v-if="!tooComplex()" icon variant="text" color="primary" @click="resetGraph">
       <v-icon>mdi-arrow-expand-all</v-icon>
     </v-btn>
     <v-alert v-if="tooComplex()" density="compact" variant="outlined" type="error">
