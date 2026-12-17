@@ -2,7 +2,7 @@
   <div>
     <v-expansion-panels v-model="panel" multiple flat class="mb-5" rounded="0">
       <v-expansion-panel>
-        <v-expansion-panel-title class="text-uppercase text-blue-grey-lighten-2">
+        <v-expansion-panel-title class="text-uppercase text-ink-blue-grey">
           Exon positions
         </v-expansion-panel-title>
         <v-expansion-panel-text class="pt-5">
@@ -16,7 +16,7 @@
       </v-expansion-panel>
 
       <v-expansion-panel v-if="cds_values">
-        <v-expansion-panel-title class="text-uppercase text-blue-grey-lighten-2">
+        <v-expansion-panel-title class="text-uppercase text-ink-blue-grey">
           CDS positions
         </v-expansion-panel-title>
         <v-expansion-panel-text>

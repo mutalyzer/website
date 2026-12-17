@@ -110,7 +110,7 @@
                 <template #activator="{ props }">
                   <v-chip
                     v-bind="props"
-                    color="blue-darken-1"
+                    color="link"
                     variant="outlined"
                     label
                     size="x-small"
@@ -132,7 +132,7 @@
                 <template #activator="{ props }">
                   <v-chip
                     v-bind="props"
-                    color="blue-darken-1"
+                    color="link"
                     variant="outlined"
                     label
                     size="x-small"

@@ -672,7 +672,7 @@
               >
                 <v-expansion-panel>
                   <template #title
-                    ><span class="text-uppercase text-blue-grey">View Local Supremal Variants</span></template
+                    ><span class="text-uppercase text-ink-blue-grey">View Local Supremal Variants</span></template
                   >
                   <template #text>
                     <div class="text-uppercase"></div>
@@ -695,7 +695,7 @@
               >
                 <v-expansion-panel id="dot-graph-container">
                   <template #title
-                    ><span class="text-uppercase text-blue-grey">Minimal Representations Graph</span></template
+                    ><span class="text-uppercase text-ink-blue-grey">Minimal Representations Graph</span></template
                   >
                   <template #text>
                     <div class="mt-5">
@@ -713,7 +713,7 @@
               >
                 <v-expansion-panel id="dot-graph-container">
                   <template #title
-                    ><span class="text-uppercase text-blue-grey">Minimal Representations Graph Complement</span></template
+                    ><span class="text-uppercase text-ink-blue-grey">Minimal Representations Graph Complement</span></template
                   >
                   <template #text>
                     <div class="mt-5">
@@ -731,7 +731,7 @@
               >
                 <v-expansion-panel>
                   <template #title
-                    ><span class="text-uppercase text-blue-grey">{{ minimalTitle() }}</span></template
+                    ><span class="text-uppercase text-ink-blue-grey">{{ minimalTitle() }}</span></template
                   >
                   <template #text>
                     <div class="pt-5">

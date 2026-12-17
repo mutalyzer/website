@@ -18,7 +18,7 @@
         tile
       >
         <v-expansion-panel v-if="record">
-          <v-expansion-panel-title class="text-uppercase text-blue-grey"
+          <v-expansion-panel-title class="text-uppercase text-ink-blue-grey"
             >Reference ID: {{ record.id }}</v-expansion-panel-title
           >
           <v-expansion-panel-text>
@@ -37,7 +37,7 @@
         </v-expansion-panel>
 
         <v-expansion-panel v-if="gene">
-          <v-expansion-panel-title class="text-uppercase text-blue-grey-lighten-2"
+          <v-expansion-panel-title class="text-uppercase text-ink-blue-grey"
             >selected transcript gene name:
             {{ gene.id }}</v-expansion-panel-title
           >
@@ -54,7 +54,7 @@
         </v-expansion-panel>
 
         <v-expansion-panel v-if="selector">
-          <v-expansion-panel-title class="text-uppercase text-blue-grey"
+          <v-expansion-panel-title class="text-uppercase text-ink-blue-grey"
             >Selected transcript ID: {{ selector.id }}</v-expansion-panel-title
           >
           <v-expansion-panel-text>

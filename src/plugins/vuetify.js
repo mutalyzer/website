@@ -52,6 +52,7 @@ export default createVuetify({
           "ink-blue": "#01579B",
           "ink-indigo": "#1C1FB7",
           "ink-teal": "#004D40",
+          "ink-blue-grey": "#455A64", // blue-grey-darken-2
           "ink-green": "#2E7D32", // green-darken-3
           tag: "#1B5E20", // green-darken-4
           marker: "#212121", // grey-darken-4
@@ -93,6 +94,7 @@ export default createVuetify({
           "ink-blue": "#81D4FA",
           "ink-indigo": "#9FA8DA",
           "ink-teal": "#80CBC4",
+          "ink-blue-grey": "#B0BEC5", // blue-grey-lighten-3
           "ink-green": "#4CAF50",
           tag: "#81C784",
           marker: "#BDBDBD",

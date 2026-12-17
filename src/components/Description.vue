@@ -221,7 +221,7 @@ export default {
       if (this.css_class === "ok-description-link") {
         return { color: "tag" };
       } else if (this.css_class === "other-description-link") {
-        return { color: "blue-darken-1" };
+        return { color: "link" };
       }
       return { color: "white" };
     },

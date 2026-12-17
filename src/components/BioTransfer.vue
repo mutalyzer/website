@@ -48,11 +48,9 @@
                 <v-col v-if="hasStructureData" cols="auto">
                   <v-btn
                     variant="text"
-                    size="x-small"
-                    color="blue-darken-1"
-                    :append-icon="
-                      showStructure ? 'mdi-chevron-up' : 'mdi-chevron-down'
-                    "
+                    size="small"
+                    color="link"
+                    :append-icon="structureIcon"
                     @click="showStructure = !showStructure"
                   >
                     Transcript Details
@@ -73,11 +71,11 @@
                 />
               </div>
 
-              <!-- Transcript Details - Mobile -->
+              <!-- Transcript Details - Narrow screens -->
               <v-expand-transition>
                 <div
                   v-if="showStructure && hasStructureData"
-                  class="mt-3 d-sm-none"
+                  class="mt-3 d-lg-none"
                 >
                   <v-card color="surface-1" flat>
                     <v-card-text class="pa-3">
@@ -133,7 +131,7 @@
       <!-- Transcript Details - Desktop (Right Panel) -->
       <div
         v-if="hasStructureData && showStructure"
-        class="side-panel d-none d-sm-block"
+        class="side-panel d-none d-lg-block"
       >
         <v-card color="surface-1" flat rounded="0">
           <v-card-text class="pa-3">
@@ -160,8 +158,8 @@
             <v-col v-if="hasProteinSequences" cols="auto">
               <v-btn
                 variant="text"
-                size="x-small"
-                color="blue-darken-1"
+                size="small"
+                color="link"
                 :append-icon="
                   showProteinSequences ? 'mdi-chevron-up' : 'mdi-chevron-down'
                 "
@@ -215,6 +213,13 @@ export default {
     };
   },
   computed: {
+    // The details open to the right (wide screens) or below (narrower ones).
+    structureIcon() {
+      if (this.$vuetify.display.lgAndUp) {
+        return this.showStructure ? "mdi-chevron-left" : "mdi-chevron-right";
+      }
+      return this.showStructure ? "mdi-chevron-up" : "mdi-chevron-down";
+    },
     hasGenomicDescription: function () {
       if (
         this.response &&

@@ -12,16 +12,31 @@
           ><span class="d-none d-sm-inline">LUMC </span>Mutalyzer 3</router-link
         >
       </v-toolbar-title>
-      <v-tooltip location="bottom">
-        <template #activator="{ props }">
-          <v-btn icon v-bind="props" @click="toggleTheme">
-            <v-icon>
-              {{ isDark ? "mdi-weather-sunny" : "mdi-weather-night" }}
-            </v-icon>
-          </v-btn>
+      <v-menu v-model="themeMenu" location="bottom end">
+        <template #activator="{ props: menuProps }">
+          <v-tooltip location="bottom" :disabled="themeMenu">
+            <template #activator="{ props: tooltipProps }">
+              <v-btn icon v-bind="mergeProps(menuProps, tooltipProps)">
+                <v-icon>{{ themeIcons[themeChoice] }}</v-icon>
+              </v-btn>
+            </template>
+            <span>Theme</span>
+          </v-tooltip>
         </template>
-        <span>{{ isDark ? "Light mode" : "Dark mode" }}</span>
-      </v-tooltip>
+        <v-list density="compact" :theme="isDark ? 'dark' : 'light'">
+          <v-list-item
+            v-for="(title, name) in themeTitles"
+            :key="name"
+            :title="title"
+            :prepend-icon="themeIcons[name]"
+            @click="setTheme(name)"
+          >
+            <template #append>
+              <v-icon v-if="name === themeChoice" size="small">mdi-check</v-icon>
+            </template>
+          </v-list-item>
+        </v-list>
+      </v-menu>
       <v-tooltip location="bottom">
         <template #activator="{ props }">
           <v-btn
@@ -135,23 +150,42 @@
 </template>
 
 <script>
+import { mergeProps } from "vue";
+
 export default {
   name: "App",
   data: () => ({
     drawer: false,
     apiBaseUrl: import.meta.env.VITE_API_URL,
     feedback: false,
+    themeMenu: false,
+    themeTitles: { system: "System", light: "Light", dark: "Dark" },
+    themeIcons: {
+      system: "mdi-monitor",
+      light: "mdi-weather-sunny",
+      dark: "mdi-weather-night",
+    },
   }),
   computed: {
     isDark() {
       return this.$vuetify.theme.global.current.dark;
     },
+    themeChoice() {
+      if (this.$vuetify.theme.isSystem) {
+        return "system";
+      }
+      return this.isDark ? "dark" : "light";
+    },
   },
   methods: {
-    toggleTheme() {
-      const name = this.isDark ? "light" : "dark";
+    mergeProps,
+    setTheme(name) {
       this.$vuetify.theme.change(name);
-      localStorage.setItem("theme", name);
+      if (name === "system") {
+        localStorage.removeItem("theme");
+      } else {
+        localStorage.setItem("theme", name);
+      }
     },
   },
 };
