@@ -363,3 +363,8 @@ code {
   border-inline-start-width: 4px;
   opacity: 1;
 }
+
+/* Vuetify 2 spaced stacked alerts with a default margin, Vuetify 3+ does not. */
+.v-alert + .v-alert {
+  margin-top: 16px;
+}
