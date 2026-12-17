@@ -13,7 +13,7 @@
       }}</span>
     </div>
     <div>
-      <div class="text-uppercase mt-2">Expecting:</div>
+      <div class="text-uppercase mt-2 text-ink">Expecting:</div>
     </div>
     <div v-for="(expecting, index) in error.erroneus.expecting" :key="index">
       <div class="expecting">{{ expecting }}</div>
@@ -63,6 +63,7 @@ export default {
 <style scoped>
 .correct {
   font-family: monospace;
+  color: rgb(var(--v-theme-ink));
   display: inline;
   margin-left: 5px;
 }
@@ -79,15 +80,15 @@ export default {
   display: inline;
   margin: 3px;
   padding: 4px 2px;
-  color: rgb(var(--v-theme-ink-red));
-  background-color: rgb(var(--v-theme-error-1));
+  color: rgb(var(--v-theme-on-error));
+  background-color: rgb(var(--v-theme-error));
 }
 
 .expecting {
   margin: 5px 5px 0px;
   padding: 5px;
-  color: rgb(var(--v-theme-ink-red));
-  background-color: rgb(var(--v-theme-error-1));
+  color: rgb(var(--v-theme-ink));
+  background-color: rgb(var(--v-theme-surface-1));
   font-family: monospace;
 }
 </style>

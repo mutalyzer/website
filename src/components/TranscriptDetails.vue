@@ -587,8 +587,8 @@ export default {
 
 .structure-item.variant-affected {
   background-color: rgb(var(--v-theme-error-3));
-  border-left: 3px solid #b71c1c;
-  box-shadow: 0 1px 3px rgba(183, 28, 28, 0.12);
+  border-left: 3px solid rgb(var(--v-theme-error));
+  box-shadow: 0 1px 3px rgba(var(--v-theme-error), 0.12);
 }
 
 .structure-content {

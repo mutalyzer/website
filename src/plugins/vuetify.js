@@ -25,7 +25,8 @@ export default createVuetify({
       light: {
         colors: {
           primary: "#1976D2",
-          error: "#EF5350",
+          error: "#B71C1C", // red-darken-4
+          warning: "#8D4A07", // brown-orange, readable on the tonal tint
           success: "#2E7D32", // green-darken-3
           info: "#0277BD", // light-blue-darken-3
           "surface-1": "#FAFAFA", // grey-lighten-5
@@ -37,10 +38,10 @@ export default createVuetify({
           "info-1": "#E1F5FE", // light-blue-lighten-5
           "info-2": "#B3E5FC", // light-blue-lighten-4
           "info-3": "#81D4FA", // light-blue-lighten-3
-          "error-1": "#FFEBEE", // red-lighten-5
+          "error-1": "#FFFAFA",
           "error-2": "#FFCDD2", // red-lighten-4
           "error-3": "#FFF5F5",
-          "warning-1": "#FFF3E0", // orange-lighten-5
+          "warning-1": "#FFFBF5",
           "sequence-1": "#ECEFF1", // blue-grey-lighten-5
           "sequence-2": "#CFD8DC", // blue-grey-lighten-4
           "sequence-3": "#B0BEC5", // blue-grey-lighten-3
@@ -66,7 +67,8 @@ export default createVuetify({
       dark: {
         colors: {
           primary: "#1976D2",
-          error: "#CF6679", // Vuetify's dark default
+          error: "#E57373", // red-lighten-2
+          "on-error": "#000000", // white on #E57373 is only 3:1
           success: "#3D7A41",
           info: "#2F6F96",
           warning: "#C98A3E",

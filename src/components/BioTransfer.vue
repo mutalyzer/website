@@ -117,6 +117,7 @@
                 v-for="(error, index) in response.rna.errors"
                 :key="index"
                 color="error"
+                variant="tonal"
                 rounded="0"
                 border="start"
                 class="mb-2"

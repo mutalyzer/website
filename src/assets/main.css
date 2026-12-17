@@ -89,13 +89,13 @@ li {
 }
 
 .error-description {
-  color: #d60000;
+  color: rgb(var(--v-theme-ink-red));
   padding: 5px 10px;
   font-family: monospace;
 }
 
 .corrected-description {
-  color: #00b6ad;
+  color: rgb(var(--v-theme-ink-blue));
   padding: 5px 10px;
   font-family: monospace;
 }
@@ -211,7 +211,7 @@ li {
 }
 
 .normalized-description {
-  color: #0b9b33;
+  color: rgb(var(--v-theme-ink-green));
   padding-left: 10px;
   padding-right: 10px;
   padding-top: 5px;
@@ -346,4 +346,20 @@ code {
   letter-spacing: 0.1666667em;
   text-transform: uppercase;
   line-height: 2rem;
+}
+
+/* Calmer error and warning alerts: a stronger tint, on the page background
+   so the text contrast is the same on any panel. */
+.v-alert--variant-tonal:is(.text-error, .text-warning) {
+  background-color: rgb(var(--v-theme-background));
+}
+
+.v-alert--variant-tonal:is(.text-error, .text-warning) .v-alert__underlay {
+  opacity: 0.16;
+}
+
+/* A thin solid stripe on all alerts that have one. */
+.v-alert--border-start .v-alert__border {
+  border-inline-start-width: 4px;
+  opacity: 1;
 }

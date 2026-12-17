@@ -269,6 +269,8 @@
               ? 'warning'
               : 'error'
           "
+          variant="tonal"
+          border="start"
           elevation="2"
           rounded="0"
           class="mt-10 mb-0"
@@ -281,11 +283,11 @@
                 isChromosomeAsReferenceIdError() ||
                 isSelectorOptionsError()
               "
-              class="grow text-uppercase"
+              class="grow font-weight-medium"
               >Additional information is required to be able to interpret this
               description</v-col
             >
-            <v-col v-else class="grow text-uppercase"
+            <v-col v-else class="grow font-weight-medium"
               >Description could not be interpreted</v-col
             >
             <v-col v-if="infoMessages()" cols="auto">
@@ -335,6 +337,7 @@
                     v-for="(info, index) in response.infos"
                     :key="index"
                     color="info-1"
+                    border-color="ink-blue"
                     rounded="0"
                     border="start"
                     class="ml-2"
@@ -411,6 +414,7 @@
                   v-for="(error, index) in response.errors"
                   :key="index"
                   color="error"
+                  variant="tonal"
                   rounded="0"
                   border="start"
                 >
@@ -1078,6 +1082,7 @@ export default {
           } else {
             this.loadingOverlay = false;
             this.response = error.response.data.custom;
+            this.inputDescription = this.inputDescriptionTextBox;
           }
         } else if (error.response.status === 504) {
           this.loadingOverlay = false;

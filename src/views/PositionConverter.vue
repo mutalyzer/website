@@ -223,12 +223,14 @@
           v-if="errorsEncountered()"
           prominent
           type="error"
+          variant="tonal"
+          border="start"
           elevation="2"
           rounded="0"
           class="mt-10 mb-0"
         >
           <v-row align="center">
-            <v-col class="grow text-uppercase"
+            <v-col class="grow font-weight-medium"
               >Conversion could not be performed</v-col
             >
             <v-col v-if="correctionsPerformed()" cols="auto">
@@ -270,6 +272,7 @@
                   v-for="(info, index) in response.infos"
                   :key="index"
                   color="info-1"
+                  border-color="ink-blue"
                   rounded="0"
                   border="start"
                   class="ml-2"
@@ -287,6 +290,7 @@
                 v-for="(error, index) in errorMessages"
                 :key="index"
                 color="error"
+                variant="tonal"
                 rounded="0"
                 border="start"
               >

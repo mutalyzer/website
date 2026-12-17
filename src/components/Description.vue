@@ -181,6 +181,7 @@
           v-for="(error, index) in mapping_errors.errors"
           :key="index"
           color="error"
+          variant="tonal"
           rounded="0"
           border="start"
           density="compact"

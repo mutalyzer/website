@@ -95,12 +95,14 @@
           v-if="!validVariantsNumber"
           prominent
           type="error"
+          variant="tonal"
+          border="start"
           rounded="0"
           elevation="2"
           class="mt-10 mb-0"
         >
           <v-row align="center">
-            <v-col class="grow text-uppercase"
+            <v-col class="grow font-weight-medium"
               >A maximum number of 50 variant descriptions are supported.</v-col
             >
           </v-row>
@@ -230,12 +232,14 @@
               v-if="variant.response && variant.response.errors"
               prominent
               type="error"
+              variant="tonal"
+              border="start"
               rounded="0"
               elevation="2"
               class="mt-5 mb-0"
             >
               <v-row align="center">
-                <v-col class="grow text-uppercase"
+                <v-col class="grow font-weight-medium"
                   >Description could not be interpreted</v-col
                 >
               </v-row>
@@ -250,6 +254,7 @@
                   v-for="(error, index_errors) in variant.response.errors"
                   :key="index_errors"
                   color="error"
+                  variant="tonal"
                   rounded="0"
                   border="start"
                 >

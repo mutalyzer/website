@@ -2,7 +2,13 @@
   <div>
     <v-progress-linear v-if="progress" indeterminate></v-progress-linear>
 
-    <v-alert v-if="related && related.error" type="error" class="ma-2">
+    <v-alert
+      v-if="related && related.error"
+      type="error"
+      variant="tonal"
+      border="start"
+      class="ma-2"
+    >
       {{ related.error }}
       <v-btn variant="text" size="small" @click="retryLoadRelated()">Retry</v-btn>
     </v-alert>
@@ -129,6 +135,7 @@
                       ].errors"
                       :key="index"
                       color="error"
+                      variant="tonal"
                       rounded="0"
                       border="start"
                       density="compact"
@@ -323,6 +330,7 @@
                           ].errors"
                           :key="index"
                           color="error"
+                          variant="tonal"
                           rounded="0"
                           border="start"
                           density="compact"
@@ -512,6 +520,7 @@
                             ].errors"
                             :key="index"
                             color="error"
+                            variant="tonal"
                             rounded="0"
                             border="start"
                             density="compact"

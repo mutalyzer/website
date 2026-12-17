@@ -154,12 +154,14 @@
           v-if="response && response.errors"
           prominent
           type="error"
+          variant="tonal"
+          border="start"
           rounded="0"
           elevation="2"
           class="mt-10 mb-0"
         >
           <v-row align="center">
-            <v-col class="grow text-uppercase"
+            <v-col class="grow font-weight-medium"
               >Comparison could not be performed</v-col
             >
           </v-row>
@@ -177,6 +179,7 @@
               v-for="(error, index) in errors"
               :key="index"
               color="error"
+              variant="tonal"
               rounded="0"
               border="start"
             >

@@ -99,7 +99,7 @@
       >
         <v-expansion-panel>
           <v-expansion-panel-title
-            class="text-uppercase text-red"
+            class="text-uppercase text-error"
             expand-icon="mdi-alert-circle"
             collapse-icon="mdi-alert-circle"
           >
@@ -110,6 +110,7 @@
               v-for="(error, index_errors) in errors[assembly_i].errors"
               :key="index_errors"
               color="error"
+              variant="tonal"
               rounded="0"
               border="start"
               class="mt-5"
