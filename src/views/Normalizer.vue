@@ -1527,8 +1527,23 @@ export default {
         this.response.normalized_model.reference.id.indexOf("NG_") === 0 &&
         this.response.normalized_model.reference.selector &&
         this.response.normalized_model.reference.selector.id &&
-        this.response.normalized_model.reference.selector.id.indexOf("NM_") ===
-          0
+        (this.response.normalized_model.reference.selector.id.indexOf("NM_") ===
+          0 ||
+          this.response.normalized_model.reference.selector.id.indexOf(
+            "NR_"
+          ) === 0)
+      ) {
+        return true;
+      }
+
+      // Non-coding transcripts (no IMRNAGENOMICTIP info for these).
+      if (
+        this.response.normalized_model &&
+        this.response.normalized_model.coordinate_system == "n" &&
+        this.response.normalized_model.reference &&
+        this.response.normalized_model.reference.id &&
+        (this.response.normalized_model.reference.id.indexOf("NR_") === 0 ||
+          this.response.normalized_model.reference.id.indexOf("XR_") === 0)
       ) {
         return true;
       }
