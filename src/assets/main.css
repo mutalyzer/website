@@ -152,7 +152,7 @@ li {
   margin-top: 2px;
   padding: 5px 10px;
   font-family: monospace;
-  display: inlie-block;
+  display: inline-block;
   word-break: break-all;
   color: #ffffff;
   background-color: rgb(var(--v-theme-success));
