@@ -4,7 +4,7 @@
     <div v-if="strand !== null" class="strand-section">
       <div class="strand-container">
         <div class="strand-content">
-          <v-icon color="black" size="small">
+          <v-icon color="ink" size="small">
             {{
               strand === "+" ? "mdi-arrow-right-thick" : "mdi-arrow-left-thick"
             }}
@@ -21,7 +21,7 @@
       <div class="section-header">
         <div class="section-header-title">Exon Positions</div>
         <div class="section-actions">
-          <v-chip size="x-small" variant="outlined" color="grey-darken-1">
+          <v-chip size="x-small" variant="outlined" color="ink-grey">
             {{ exonData.length }} exons
           </v-chip>
           <v-btn
@@ -29,7 +29,7 @@
             size="x-small"
             icon
             variant="text"
-            color="#b71c1c"
+            color="ink-red"
             title="Scroll to variant"
             class="target-btn"
             @click="scrollToExon(scrollTargetExon)"
@@ -74,7 +74,7 @@
             <v-chip
               v-if="isExonAffected(exon.number)"
               size="x-small"
-              color="#b71c1c"
+              color="ink-red"
               class="variant-chip text-white"
             >
               Variant
@@ -113,7 +113,7 @@
           <v-chip
             v-if="isCdsAffected(index)"
             size="x-small"
-            color="#b71c1c"
+            color="ink-red"
             class="variant-chip text-white"
           >
             Variant
@@ -499,8 +499,8 @@ export default {
 }
 
 .strand-container {
-  background-color: #ffffff;
-  border-left: 2px solid #e0e0e0;
+  background-color: rgb(var(--v-theme-paper));
+  border-left: 2px solid rgb(var(--v-theme-surface-4));
   padding: 4px;
   border-radius: 4px;
 }
@@ -513,7 +513,7 @@ export default {
 .strand-label {
   font-size: 0.65rem;
   font-weight: 500;
-  color: #616161;
+  color: rgb(var(--v-theme-ink-grey-dark));
   margin-left: 8px;
 }
 
@@ -578,15 +578,15 @@ export default {
 }
 
 .structure-item {
-  background-color: #ffffff;
-  border-left: 2px solid #e0e0e0;
+  background-color: rgb(var(--v-theme-paper));
+  border-left: 2px solid rgb(var(--v-theme-surface-4));
   padding: 2px;
   margin-bottom: 6px;
   border-radius: 4px;
 }
 
 .structure-item.variant-affected {
-  background-color: #fff5f5;
+  background-color: rgb(var(--v-theme-error-3));
   border-left: 3px solid #b71c1c;
   box-shadow: 0 1px 3px rgba(183, 28, 28, 0.12);
 }
@@ -614,7 +614,7 @@ export default {
 
 .exon-value {
   font-weight: 700;
-  color: #616161;
+  color: rgb(var(--v-theme-ink-grey-dark));
 }
 
 .coordinates {
@@ -639,12 +639,12 @@ export default {
   min-width: 16px;
   font-family: monospace;
   font-weight: 500;
-  color: #757575;
+  color: rgb(var(--v-theme-ink-grey));
 }
 
 .coordinate-value {
   font-family: monospace;
-  color: #616161;
+  color: rgb(var(--v-theme-ink-grey-dark));
   margin-right: 12px;
 }
 

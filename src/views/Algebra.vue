@@ -5,7 +5,7 @@
         <h1 class="text-headline-large mt-10">Algebra</h1>
         <p>Compute the relation between variants.</p>
         <v-sheet elevation="2" class="mt-10">
-          <v-sheet class="pl-10 pt-2 pb-2 pr-10" color="light-blue-lighten-5">
+          <v-sheet class="pl-10 pt-2 pb-2 pr-10" color="info-1">
             <v-row align="center">
               <span class="label-overline">{{ getTitleText() }}</span>
               <v-spacer></v-spacer>
@@ -144,7 +144,7 @@
           elevation="2"
           prominent
           rounded="0"
-          :color="'green'"
+          color="success"
           type="success"
         >
           <Description :description="relation" />
@@ -169,14 +169,14 @@
           v-if="errorsEncountered()"
           class="pt-10 pr-10 pb-8 pl-10 mb-10"
           elevation="2"
-          color="red-lighten-5"
+          color="error-1"
         >
           <div v-for="(errors, key) in response.errors" :key="key">
             <div class="text-uppercase">{{ key }}</div>
             <v-alert
               v-for="(error, index) in errors"
               :key="index"
-              color="red-lighten-1"
+              color="error"
               rounded="0"
               border="start"
             >
@@ -566,8 +566,8 @@ export default {
   text-decoration: none;
   font-family: monospace;
   display: block;
-  color: #000000;
-  background-color: #efefef;
+  color: rgb(var(--v-theme-ink));
+  background-color: rgb(var(--v-theme-surface-3));
   overflow-wrap: break-word;
 }
 </style>

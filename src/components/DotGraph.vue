@@ -116,4 +116,27 @@ export default {
   width: auto !important;
   display: block;
 }
+
+/* Graphviz colors the SVG with attributes, which CSS overrides (not in the download). */
+.v-theme--dark .graph-container :deep(svg .graph > polygon[fill="white"]) {
+  fill: transparent;
+}
+
+.v-theme--dark .graph-container :deep(svg [stroke="black"]) {
+  stroke: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.v-theme--dark .graph-container :deep(svg [fill="black"]) {
+  fill: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.v-theme--dark .graph-container :deep(svg text) {
+  fill: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+}
+
+/* The source and sink nodes, light blue in the light theme. */
+.v-theme--dark .graph-container :deep(svg [fill="aliceblue"]) {
+  fill: rgba(var(--v-theme-info), 0.3);
+  stroke: rgb(var(--v-theme-info));
+}
 </style>

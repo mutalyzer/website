@@ -263,13 +263,13 @@
                 v-if="correctionsPerformed() && showCorrections"
                 ref="refCorrections"
                 class="pt-5 pr-10 pb-5 pl-10"
-                color="grey-lighten-5"
+                color="surface-1"
               >
                 <div class="label-overline">Corrections</div>
                 <v-alert
                   v-for="(info, index) in response.infos"
                   :key="index"
-                  color="light-blue-lighten-5"
+                  color="info-1"
                   rounded="0"
                   border="start"
                   class="ml-2"
@@ -281,12 +281,12 @@
             <v-sheet
               v-if="errorsEncountered()"
               class="pt-10 pr-10 pb-8 pl-10"
-              color="red-lighten-5"
+              color="error-1"
             >
               <v-alert
                 v-for="(error, index) in errorMessages"
                 :key="index"
-                color="red-lighten-1"
+                color="error"
                 rounded="0"
                 border="start"
               >
@@ -321,7 +321,7 @@
                     <v-hover v-slot="{ isHovering, props }">
                       <v-sheet
                         v-bind="props"
-                        :color="isHovering ? 'grey-lighten-3' : ''"
+                        :color="isHovering ? 'surface-3' : ''"
                         class="pa-2 ma-1"
                       >
                         <Description

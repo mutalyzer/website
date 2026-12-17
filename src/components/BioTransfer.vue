@@ -40,7 +40,7 @@
                   </div>
                   <div
                     v-if="geneInfo"
-                    class="text-caption text-grey-darken-1 mt-1"
+                    class="text-caption text-ink-grey mt-1"
                   >
                     {{ geneInfo }}
                   </div>
@@ -79,7 +79,7 @@
                   v-if="showStructure && hasStructureData"
                   class="mt-3 d-sm-none"
                 >
-                  <v-card color="grey-lighten-5" flat>
+                  <v-card color="surface-1" flat>
                     <v-card-text class="pa-3">
                       <TranscriptDetails
                         :selector-short="response.selector_short"
@@ -118,7 +118,7 @@
               <v-alert
                 v-for="(error, index) in response.rna.errors"
                 :key="index"
-                color="red-lighten-1"
+                color="error"
                 rounded="0"
                 border="start"
                 class="mb-2"
@@ -135,7 +135,7 @@
         v-if="hasStructureData && showStructure"
         class="side-panel d-none d-sm-block"
       >
-        <v-card color="grey-lighten-5" flat rounded="0">
+        <v-card color="surface-1" flat rounded="0">
           <v-card-text class="pa-3">
             <TranscriptDetails
               :selector-short="response.selector_short"
@@ -405,14 +405,14 @@ export default {
   left: 0;
   width: 24px;
   height: 12px;
-  background-color: #e4e4e4;
+  background-color: rgb(var(--v-theme-rail));
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
 .bar {
   width: 24px;
   flex-shrink: 0;
-  background-color: #e4e4e4;
+  background-color: rgb(var(--v-theme-rail));
   display: flex;
   justify-content: center;
   padding-top: 8px;
@@ -436,7 +436,7 @@ export default {
 }
 
 .description-panel {
-  background-color: #fafafa;
+  background-color: rgb(var(--v-theme-surface-1));
   padding: 12px;
   margin-top: 8px;
   margin-right: -16px;

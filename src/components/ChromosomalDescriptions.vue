@@ -24,17 +24,17 @@
       >
         <v-expansion-panel
           v-if="responses[assembly_i].ref_seq_differences"
-          style="background: #b3e5fc; border-radius: 0"
+          style="background: rgb(var(--v-theme-info-2)); border-radius: 0"
         >
           <v-expansion-panel-title
             class="text-uppercase text-blue"
-            style="background: #b3e5fc; min-height: 0; padding: 4px 16px"
+            style="background: rgb(var(--v-theme-info-2)); min-height: 0; padding: 4px 16px"
             expand-icon="mdi-alert-circle"
             collapse-icon="mdi-alert-circle"
           >
             There are differences between the mapped sequences
           </v-expansion-panel-title>
-          <v-expansion-panel-text style="background: #e1f5fe">
+          <v-expansion-panel-text style="background: rgb(var(--v-theme-info-1))">
             <span class="text-uppercase text-grey">Reference Sequences Description</span>
             <Description
               v-if="responses[assembly_i].reference_sequences_description"
@@ -109,7 +109,7 @@
             <v-alert
               v-for="(error, index_errors) in errors[assembly_i].errors"
               :key="index_errors"
-              color="red-lighten-1"
+              color="error"
               rounded="0"
               border="start"
               class="mt-5"

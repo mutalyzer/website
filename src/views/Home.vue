@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <v-row class="pl-10 pr-10 pt-10 pb-4">
+    <v-row class="px-2 px-sm-10 pt-10 pb-4">
       <v-col cols="12">
         <h1 class="text-headline-large mb-3">Welcome!</h1>
         <p class="welcome-text">
@@ -11,13 +11,13 @@
         </p>
       </v-col>
     </v-row>
-    <v-row class="pl-10 pr-10 mb-6">
+    <v-row class="px-2 px-sm-10 mb-6">
       <v-col cols="12">
         <v-hover v-slot="{ isHovering, props }">
           <v-card
             v-bind="props"
             class="mx-auto transition-swing pb-4"
-            color="grey-lighten-5"
+            color="surface-1"
             :elevation="isHovering ? 4 : 2"
           >
             <v-card-text
@@ -90,7 +90,8 @@
                   ref="refInputDescriptionTextBox"
                   v-model="inputDescriptionTextBox"
                   class="mr-5"
-                  bg-color="grey-lighten-5"
+                  style="min-width: 240px"
+                  bg-color="surface-1"
                   label="HGVS Description"
                   :clearable="true"
                   @keydown.enter="
@@ -104,7 +105,7 @@
                 ></v-text-field>
                 <v-btn
                   ref="normalize"
-                  class="mt-4"
+                  class="mt-0 mt-sm-4"
                   color="primary"
                   :to="{
                     name: 'Normalizer',
@@ -122,13 +123,14 @@
       </v-col>
     </v-row>
 
-    <v-row class="pl-10 pr-10 pb-10">
+    <v-row class="px-2 px-sm-10 pb-10">
       <v-col cols="12" sm="6" lg="6">
         <v-hover v-slot="{ isHovering, props }">
           <v-card
             v-bind="props"
             class="mx-auto transition-swing"
-            color="grey-lighten-4"
+            height="100%"
+            color="surface-2"
             :elevation="isHovering ? 4 : 2"
             :to="{ name: 'Mapper' }"
           >
@@ -149,7 +151,8 @@
           <v-card
             v-bind="props"
             class="mx-auto transition-swing"
-            color="grey-lighten-3"
+            height="100%"
+            color="surface-3"
             :elevation="isHovering ? 4 : 2"
             :to="{ name: 'DescriptionExtractor' }"
           >
@@ -192,9 +195,5 @@ export default {
 <style scoped>
 .v-application {
   background-color: #ffffff;
-}
-
-.welcome-text a {
-  color: rgb(var(--v-theme-primary));
 }
 </style>

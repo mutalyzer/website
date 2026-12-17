@@ -79,15 +79,15 @@ export default {
   display: inline;
   margin: 3px;
   padding: 4px 2px;
-  color: #b71c1c;
-  background-color: #ffebee;
+  color: rgb(var(--v-theme-ink-red));
+  background-color: rgb(var(--v-theme-error-1));
 }
 
 .expecting {
   margin: 5px 5px 0px;
   padding: 5px;
-  color: #b71c1c;
-  background-color: #ffebee;
+  color: rgb(var(--v-theme-ink-red));
+  background-color: rgb(var(--v-theme-error-1));
   font-family: monospace;
 }
 </style>

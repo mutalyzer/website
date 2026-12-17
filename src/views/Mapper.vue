@@ -6,7 +6,7 @@
         <v-expansion-panels flat expand-icon="mdi-help" collapse-icon="mdi-help">
           <v-expansion-panel>
             <v-expansion-panel-title class="text-overline" style="text-transform: none; font-size: 0.8125rem; min-height: 28px; padding: 4px 24px;">Map a description to another reference.</v-expansion-panel-title>
-            <v-expansion-panel-text class="bg-grey-lighten-5">
+            <v-expansion-panel-text class="bg-surface-1">
               <p class="mt-5">
                 The Mapper takes an interpretable description and a reference ID
                 (which is related to the reference ID from the input
@@ -128,7 +128,7 @@
           elevation="2"
           prominent
           rounded="0"
-          color="green"
+          color="success"
           type="success"
         >
           <v-row align="center">
@@ -226,7 +226,7 @@
                 v-if="infoMessages() && showCorrections"
                 ref="refCorrections"
                 class="pt-5 pr-10 pb-5 pl-10"
-                color="grey-lighten-5"
+                color="surface-1"
               >
                 <div v-if="correctionsPerformed()" class="label-overline">
                   Input Description
@@ -242,7 +242,7 @@
                   <v-alert
                     v-for="(info, index) in response.infos"
                     :key="index"
-                    color="light-blue-lighten-5"
+                    color="info-1"
                     rounded="0"
                     border="start"
                     class="ml-2"
@@ -262,12 +262,12 @@
             <v-sheet
               v-if="errorsEncountered()"
               class="pt-10 pr-10 pb-8 pl-10"
-              color="red-lighten-5"
+              color="error-1"
             >
               <v-alert
                 v-for="(error, index) in response.errors"
                 :key="index"
-                color="red-lighten-1"
+                color="error"
                 rounded="0"
                 border="start"
               >
@@ -508,7 +508,7 @@ export default {
       this.description = "NM_003002.2:c.274G>T";
       this.reference_id = "NG_012337.3";
       this.selector_id = "NM_003002.4";
-      this.slice_to = null;
+      this.slice_to = "transcript";
       this.filter_out = true;
     },
     getAvailableSelectors: function () {

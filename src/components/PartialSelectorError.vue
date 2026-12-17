@@ -1,5 +1,5 @@
 <template>
-  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="red-lighten-5">
+  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="error-1">
     <div>
       <p>
         The transcript <code>{{ error.selector_id }}</code> is partial on

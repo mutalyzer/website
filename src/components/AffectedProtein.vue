@@ -418,14 +418,14 @@ export default {
   line-height: 1.5;
   letter-spacing: 0.5px;
   white-space: pre;
-  color: #004d40;
+  color: rgb(var(--v-theme-ink-teal));
 }
 
 .position-number {
   display: inline-block;
   min-width: 4ch;
   text-align: right;
-  color: #757575;
+  color: rgb(var(--v-theme-ink-grey));
   user-select: none;
 }
 
@@ -437,14 +437,14 @@ export default {
 }
 
 .amino-acid.is-changed {
-  color: #b71c1c;
+  color: rgb(var(--v-theme-ink-red));
   font-weight: bold;
-  background-color: #fff5f5;
+  background-color: rgb(var(--v-theme-error-3));
 }
 
 .amino-acid:hover,
 .amino-acid.is-hovered {
-  background-color: #b8b8b8;
+  background-color: rgb(var(--v-theme-mark));
 }
 
 .amino-acid-tooltip {

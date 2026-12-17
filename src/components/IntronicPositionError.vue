@@ -1,5 +1,5 @@
 <template>
-  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="orange-lighten-5">
+  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="warning-1">
     <div>
       <p>
         Intronic
@@ -8,7 +8,7 @@
         identified:
       </p>
 
-      <v-list density="compact" bg-color="orange-lighten-5" class="py-0">
+      <v-list density="compact" bg-color="warning-1" class="py-0">
         <v-list-item
           v-for="(positions, ref_id) in error.positions"
           :key="ref_id"
@@ -76,7 +76,7 @@
 
           <v-divider class="my-3"></v-divider>
 
-          <div class="text-caption text-grey-darken-1 mb-1">
+          <div class="text-caption text-ink-grey mb-1">
             Reference sequence compatibility:
           </div>
 

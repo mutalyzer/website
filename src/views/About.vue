@@ -58,6 +58,7 @@
             >
               <img
                 src="../assets/hvp_recommended_system.png"
+                class="logo-backing"
                 width="209"
                 height="140"
                 alt="HVP"
@@ -105,3 +106,10 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+/* A dark logo on a transparent background. */
+.v-theme--dark .logo-backing {
+  background-color: #ffffff;
+}
+</style>

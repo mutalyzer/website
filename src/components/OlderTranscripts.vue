@@ -4,7 +4,7 @@
       variant="text"
       size="small"
       color="primary"
-      class="text-uppercase px-0"
+      class="text-uppercase px-2 ml-n2"
       :append-icon="show ? 'mdi-chevron-up' : 'mdi-chevron-down'"
       @click="show = !show"
     >
@@ -37,7 +37,7 @@
             <v-hover v-slot="{ isHovering, props }">
               <v-sheet
                 v-bind="props"
-                :color="isHovering ? 'grey-lighten-3' : ''"
+                :color="isHovering ? 'surface-3' : ''"
                 class="pa-2 ma-1"
               >
                 <Description

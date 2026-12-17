@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <v-app-bar color="primary" theme="dark" scroll-behavior="hide">
+    <v-app-bar :color="isDark ? 'blue-darken-4' : 'primary'" theme="dark" scroll-behavior="hide">
       <v-app-bar-nav-icon @click="drawer = true"></v-app-bar-nav-icon>
       <router-link to="/">
         <v-btn icon>
@@ -8,12 +8,28 @@
         </v-btn>
       </router-link>
       <v-toolbar-title class="ml-2">
-        <router-link to="/" class="title-link">LUMC Mutalyzer 3</router-link>
+        <router-link to="/" class="title-link"
+          ><span class="d-none d-sm-inline">LUMC </span>Mutalyzer 3</router-link
+        >
       </v-toolbar-title>
-      <v-spacer></v-spacer>
       <v-tooltip location="bottom">
         <template #activator="{ props }">
-          <v-btn icon v-bind="props" @click="feedback = !feedback">
+          <v-btn icon v-bind="props" @click="toggleTheme">
+            <v-icon>
+              {{ isDark ? "mdi-weather-sunny" : "mdi-weather-night" }}
+            </v-icon>
+          </v-btn>
+        </template>
+        <span>{{ isDark ? "Light mode" : "Dark mode" }}</span>
+      </v-tooltip>
+      <v-tooltip location="bottom">
+        <template #activator="{ props }">
+          <v-btn
+            icon
+            v-bind="props"
+            class="d-none d-sm-flex"
+            @click="feedback = !feedback"
+          >
             <v-icon>mdi-message-alert</v-icon>
           </v-btn>
         </template>
@@ -24,6 +40,7 @@
           <v-btn
             icon
             v-bind="props"
+            class="d-none d-sm-flex"
             href="https://github.com/mutalyzer/mutalyzer/"
             target="_blank"
           >
@@ -45,6 +62,19 @@
         <v-list-item title="Algebra" to="/algebra" />
         <v-list-item prepend-icon="mdi-cog" title="API" :href="apiBaseUrl" />
         <v-list-item title="About" to="/about" />
+        <v-list-item
+          class="d-sm-none"
+          prepend-icon="mdi-message-alert"
+          title="Feedback"
+          @click="drawer = false; feedback = true"
+        />
+        <v-list-item
+          class="d-sm-none"
+          prepend-icon="mdi-github"
+          title="Source Code"
+          href="https://github.com/mutalyzer/mutalyzer/"
+          target="_blank"
+        />
       </v-list>
     </v-navigation-drawer>
 
@@ -112,6 +142,18 @@ export default {
     apiBaseUrl: import.meta.env.VITE_API_URL,
     feedback: false,
   }),
+  computed: {
+    isDark() {
+      return this.$vuetify.theme.global.current.dark;
+    },
+  },
+  methods: {
+    toggleTheme() {
+      const name = this.isDark ? "light" : "dark";
+      this.$vuetify.theme.change(name);
+      localStorage.setItem("theme", name);
+    },
+  },
 };
 </script>
 

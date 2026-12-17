@@ -73,18 +73,18 @@ export default {
   margin-top: 5px;
   margin-left: 5px;
   padding: 5px;
-  background-color: #fafafa;
+  background-color: rgb(var(--v-theme-surface-1));
 }
 
 .variant {
   font-family: monospace;
   margin-top: 15px;
   padding: 5px;
-  background-color: #eceff1;
+  background-color: rgb(var(--v-theme-sequence-1));
 }
 
 .seq-variant {
-  background-color: #eceff1;
+  background-color: rgb(var(--v-theme-sequence-1));
   display: inline-block;
   vertical-align: middle;
   text-align: center;
@@ -101,7 +101,7 @@ export default {
   text-align: center;
   margin: 0 auto;
   font-family: monospace;
-  color: #000000;
+  color: rgb(var(--v-theme-ink));
 }
 
 .seq-elem {
@@ -109,7 +109,7 @@ export default {
 }
 
 .seq-elem:hover {
-  background-color: #b8b8b8;
+  background-color: rgb(var(--v-theme-mark));
   cursor: pointer;
 }
 
@@ -117,13 +117,13 @@ export default {
   display: inline-block;
   text-align: center;
   font-family: monospace;
-  color: #b71c1c;
+  color: rgb(var(--v-theme-ink-red));
 }
 
 .seqins {
   display: inline-block;
   text-align: center;
   font-family: monospace;
-  color: #1c1fb7;
+  color: rgb(var(--v-theme-ink-indigo));
 }
 </style>

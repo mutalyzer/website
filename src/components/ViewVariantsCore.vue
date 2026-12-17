@@ -808,7 +808,7 @@ export default {
             ) {
               previous_exon.type = "multiple_exons";
               previous_exon.number = 2;
-              previous_exon.style += "background-color: #212121;";
+              previous_exon.style += "background-color: rgb(var(--v-theme-marker));";
             } else {
               if (Number(previous_exon.end) + 1 != exon.start) {
                 let f_intron = this._intron(exons[i - 1], exons[i]);
@@ -869,11 +869,11 @@ export default {
       return (
         "position: relative;" +
         "display: inline-block;" +
-        "background-color: #009688;" +
+        "background-color: rgb(var(--v-theme-exon));" +
         "height: 20px;" +
         "text-align: center;" +
-        "border-left: 2px solid black;" +
-        "border-right: 2px solid black;" +
+        "border-left: 2px solid rgb(var(--v-theme-exon-border));" +
+        "border-right: 2px solid rgb(var(--v-theme-exon-border));" +
         "vertical-align:middle;" +
         "width: " +
         this.get_width_exon(exon.start_seq, exon.end_seq) +
@@ -885,9 +885,9 @@ export default {
         "position: relative;" +
         "display: inline-block;" +
         "height: 20px;" +
-        "background-color: #212121;" +
+        "background-color: rgb(var(--v-theme-marker));" +
         "text-align: center;" +
-        "border: 1px solid black;" +
+        "border: 1px solid rgb(var(--v-theme-exon-border));" +
         "vertical-align:middle;" +
         "width: " +
         this.get_seq_width(exon.start_seq) / 3 +
@@ -899,7 +899,7 @@ export default {
         "position: relative;" +
         "display: inline-block;" +
         "height: 10px;" +
-        "background-color: #9E9E9E;" +
+        "background-color: rgb(var(--v-theme-intron));" +
         "text-align: center;" +
         "vertical-align:middle;"
       );
@@ -1003,7 +1003,7 @@ export default {
   margin-top: 5px;
   margin-left: 5px;
   padding: 5px;
-  background-color: #fafafa;
+  background-color: rgb(var(--v-theme-surface-1));
 }
 
 .variant {
@@ -1011,24 +1011,24 @@ export default {
   margin-top: 15px;
   padding: 5px;
   word-break: break-all;
-  background-color: #eceff1;
+  background-color: rgb(var(--v-theme-sequence-1));
 }
 
 .variant-s {
   font-family: monospace;
   padding: 5px;
-  background-color: #eceff1;
+  background-color: rgb(var(--v-theme-sequence-1));
 }
 
 .variant-s-hover {
   font-family: monospace;
   padding: 5px;
-  background-color: #cfd8dc;
+  background-color: rgb(var(--v-theme-sequence-2));
   cursor: pointer;
 }
 
 .seq-variant {
-  background-color: #b0bec5;
+  background-color: rgb(var(--v-theme-sequence-3));
   display: inline-block;
   vertical-align: middle;
   text-align: center;
@@ -1038,7 +1038,7 @@ export default {
 }
 
 .seq-variant-hover {
-  background-color: #cfd8dc;
+  background-color: rgb(var(--v-theme-sequence-2));
   display: inline-block;
   vertical-align: middle;
   text-align: center;
@@ -1047,10 +1047,10 @@ export default {
   font-family: monospace;
 }
 .seq-variant-influence {
-  background-color: #b0bec5;
+  background-color: rgb(var(--v-theme-sequence-3));
   border-style: solid;
   border-width: 4px;
-  border-color: #eceff1;
+  border-color: rgb(var(--v-theme-sequence-1));
   display: inline-block;
   vertical-align: middle;
   text-align: center;
@@ -1060,10 +1060,10 @@ export default {
 }
 
 .seq-variant-hover-influence {
-  background-color: #cfd8dc;
+  background-color: rgb(var(--v-theme-sequence-2));
   border-style: solid;
   border-width: 4px;
-  border-color: #eceff1;
+  border-color: rgb(var(--v-theme-sequence-1));
   display: inline-block;
   vertical-align: middle;
   text-align: center;
@@ -1078,7 +1078,7 @@ export default {
   text-align: center;
   margin: 0 auto;
   font-family: monospace;
-  color: #000000;
+  color: rgb(var(--v-theme-ink));
 }
 
 .seq-elem {
@@ -1088,19 +1088,19 @@ export default {
 
 .seq-elem:hover {
   padding: 5px;
-  background-color: #b8b8b8;
+  background-color: rgb(var(--v-theme-mark));
   cursor: pointer;
 }
 
 .seq-elem-influence {
   padding: 5px;
-  background-color: #eceff1;
+  background-color: rgb(var(--v-theme-sequence-1));
   text-align: center;
 }
 
 .seq-elem-influence:hover {
   padding: 5px;
-  background-color: #b8b8b8;
+  background-color: rgb(var(--v-theme-mark));
   cursor: pointer;
 }
 
@@ -1108,21 +1108,21 @@ export default {
   display: inline-block;
   text-align: center;
   font-family: monospace;
-  color: #b71c1c;
+  color: rgb(var(--v-theme-ink-red));
 }
 
 .seqdelequal {
   display: inline-block;
   text-align: center;
   font-family: monospace;
-  color: #004d40;
+  color: rgb(var(--v-theme-ink-teal));
 }
 
 .seqins {
   display: inline-block;
   text-align: center;
   font-family: monospace;
-  color: #1c1fb7;
+  color: rgb(var(--v-theme-ink-indigo));
 }
 .sel {
   display: inline-block;
@@ -1130,6 +1130,6 @@ export default {
   text-align: center;
   margin: 0 auto;
   font-family: monospace;
-  color: #000000;
+  color: rgb(var(--v-theme-ink));
 }
 </style>

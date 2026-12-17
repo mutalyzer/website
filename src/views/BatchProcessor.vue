@@ -7,7 +7,7 @@
         <v-expansion-panels flat expand-icon="mdi-help" collapse-icon="mdi-help">
           <v-expansion-panel>
             <v-expansion-panel-title class="text-overline" style="text-transform: none; font-size: 0.8125rem; min-height: 28px; padding: 4px 24px;">Process up to 50 descriptions with the Normalizer.</v-expansion-panel-title>
-            <v-expansion-panel-text class="bg-grey-lighten-5">
+            <v-expansion-panel-text class="bg-surface-1">
               <h4 class="mt-5">Input file format</h4>
               <p>
                 The Batch Processor accepts a <b>tab</b> delimited file as
@@ -245,11 +245,11 @@
               v-if="variant.response && variant.response.errors"
               elevation="2"
             >
-              <v-sheet class="pt-10 pr-10 pb-8 pl-10" color="red-lighten-5">
+              <v-sheet class="pt-10 pr-10 pb-8 pl-10" color="error-1">
                 <v-alert
                   v-for="(error, index_errors) in variant.response.errors"
                   :key="index_errors"
-                  color="red-lighten-1"
+                  color="error"
                   rounded="0"
                   border="start"
                 >
@@ -728,9 +728,9 @@ export default {
     getNormalizedColor: function (variant) {
       if (variant.response && variant.response.normalized_description) {
         if (variant.response.normalized_description == variant.input) {
-          return "green";
+          return "success";
         } else {
-          return "blue";
+          return "info";
         }
       }
     },

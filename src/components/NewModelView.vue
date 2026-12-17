@@ -201,34 +201,34 @@ export default {
   margin: 10px 0;
   padding: 5px;
   font-family: monospace;
-  background-color: #e1f5fe;
+  background-color: rgb(var(--v-theme-info-1));
 }
 
 .info-message-hover {
   margin: 10px 0;
   padding: 5px;
   font-family: monospace;
-  background-color: #81d4fa;
+  background-color: rgb(var(--v-theme-info-3));
 }
 
 .error-message {
   margin: 10px 0;
   padding: 5px;
   font-family: monospace;
-  background-color: #ffebee;
+  background-color: rgb(var(--v-theme-error-1));
 }
 
 .error-message-hover {
   margin: 10px 0;
   padding: 5px;
   font-family: monospace;
-  background-color: #ffcdd2;
+  background-color: rgb(var(--v-theme-error-2));
 }
 
 .description-info {
   margin: 0;
   padding: 0 1px;
-  color: #01579b;
+  color: rgb(var(--v-theme-ink-blue));
   font-family: monospace;
   display: inline-block;
 }
@@ -236,16 +236,16 @@ export default {
 .description-info-hover {
   margin: 0;
   padding: 0 1px;
-  color: #01579b;
+  color: rgb(var(--v-theme-ink-blue));
   font-family: monospace;
-  background-color: #81d4fa;
+  background-color: rgb(var(--v-theme-info-3));
   display: inline-block;
 }
 
 .description-error {
   margin: 0;
   padding: 0 1px;
-  color: #b71c1c;
+  color: rgb(var(--v-theme-ink-red));
   font-family: monospace;
   display: inline-block;
 }
@@ -253,9 +253,9 @@ export default {
 .description-error-hover {
   margin: 0;
   padding: 0 1px;
-  color: #b71c1c;
+  color: rgb(var(--v-theme-ink-red));
   font-family: monospace;
-  background-color: #ffcdd2;
+  background-color: rgb(var(--v-theme-error-2));
   display: inline-block;
 }
 
@@ -271,6 +271,6 @@ export default {
   padding: 0 1px;
   font-family: monospace;
   display: inline-block;
-  background-color: #81d4fa;
+  background-color: rgb(var(--v-theme-info-3));
 }
 </style>

@@ -86,7 +86,7 @@
     </v-row>
     <v-row v-if="mapped_description" dense>
       <v-col class="pt-0">
-        <v-card rounded="0" elevation="0" color="grey-lighten-5" class="pt-2">
+        <v-card rounded="0" elevation="0" color="surface-1" class="pt-2">
           <!-- Padded as the description links (ok-description-link). -->
           <div class="text-caption text-grey" style="padding: 0 10px">
             Mapped description to {{ selector.id }}
@@ -124,7 +124,7 @@
               <v-expansion-panel>
                 <v-expansion-panel-title
                   class="text-uppercase text-blue"
-                  style="background: #e1f5fe"
+                  style="background: rgb(var(--v-theme-info-1))"
                   disable-icon-rotate
                 >
                   There are differences between the mapped sequences
@@ -132,7 +132,7 @@
                     <v-icon color="info"> mdi-alert-circle </v-icon>
                   </template>
                 </v-expansion-panel-title>
-                <v-expansion-panel-text style="background: #e1f5fe">
+                <v-expansion-panel-text style="background: rgb(var(--v-theme-info-1))">
                   <span class="text-uppercase text-grey"
                     >Reference Sequences Description</span
                   >
@@ -180,7 +180,7 @@
         <v-alert
           v-for="(error, index) in mapping_errors.errors"
           :key="index"
-          color="red-lighten-1"
+          color="error"
           rounded="0"
           border="start"
           density="compact"
@@ -219,7 +219,7 @@ export default {
   computed: {
     tagStyles() {
       if (this.css_class === "ok-description-link") {
-        return { color: "green-darken-4" };
+        return { color: "tag" };
       } else if (this.css_class === "other-description-link") {
         return { color: "blue-darken-1" };
       }

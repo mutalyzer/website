@@ -171,12 +171,12 @@ export default {
 .description {
   display: inline-block;
   /* white-space: nowrap; */
-  color: #1565c0;
+  color: rgb(var(--v-theme-link));
   font-family: monospace;
 }
 
 .description:hover {
-  color: #0d47a1;
+  color: rgb(var(--v-theme-link-hover));
 }
 
 .v-text-field {

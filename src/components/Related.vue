@@ -19,7 +19,7 @@
         >
           <div>
             <v-sheet
-              :color="isHovering ? 'grey-lighten-4' : 'grey-lighten-5'"
+              :color="isHovering ? 'surface-2' : 'surface-1'"
               class="pa-2 ma-1"
             >
               <v-row align="center" no-gutters>
@@ -87,7 +87,7 @@
                     v-if="mapped_descriptions[assembly.accession]"
                     rounded="0"
                     elevation="0"
-                    color="white"
+                    color="paper"
                   >
                     <v-card-subtitle class="text-grey mt-3">
                       Mapped description to {{ assembly.accession }}
@@ -128,7 +128,7 @@
                         assembly.accession
                       ].errors"
                       :key="index"
-                      color="red-lighten-1"
+                      color="error"
                       rounded="0"
                       border="start"
                       density="compact"
@@ -155,7 +155,7 @@
         >
           <div>
             <v-sheet
-              :color="geneHover ? 'grey-lighten-4' : 'grey-lighten-5'"
+              :color="geneHover ? 'surface-2' : 'surface-1'"
               class="pa-2 ma-1"
             >
               <v-row align="center" no-gutters>
@@ -208,7 +208,7 @@
                 v-slot="{ isHovering: providerHover }"
               >
                 <v-sheet
-                  :color="providerHover ? 'grey-lighten-4' : 'grey-lighten-3'"
+                  :color="providerHover ? 'surface-2' : 'surface-3'"
                   class="pa-2 ma-1"
                 >
                   <v-row align="center" no-gutters>
@@ -281,7 +281,7 @@
                         v-if="mapped_descriptions[gsource.accession]"
                         rounded="0"
                         elevation="0"
-                        color="grey-lighten-4"
+                        color="surface-2"
                       >
                         <v-card-subtitle class="text-grey mt-3">
                           Mapped description to {{ gsource.accession }}
@@ -322,7 +322,7 @@
                             gsource.accession
                           ].errors"
                           :key="index"
-                          color="red-lighten-1"
+                          color="error"
                           rounded="0"
                           border="start"
                           density="compact"
@@ -344,7 +344,7 @@
                 v-slot="{ isHovering: transcriptHover }"
               >
                 <v-sheet
-                  :color="transcriptHover ? 'grey-lighten-4' : 'grey-lighten-3'"
+                  :color="transcriptHover ? 'surface-2' : 'surface-3'"
                   class="pa-2 ma-1"
                 >
                   <div
@@ -410,7 +410,7 @@
                           <v-chip
                             v-if="transcript.tag"
                             class="ml-1"
-                            color="green-darken-4"
+                            color="tag"
                             variant="outlined"
                             label
                             size="small"
@@ -463,7 +463,7 @@
                           "
                           rounded="0"
                           elevation="0"
-                          color="grey-lighten-4"
+                          color="surface-2"
                         >
                           <v-card-subtitle class="text-grey mt-3">
                             Mapped description to
@@ -511,7 +511,7 @@
                               tsource.transcript_accession
                             ].errors"
                             :key="index"
-                            color="red-lighten-1"
+                            color="error"
                             rounded="0"
                             border="start"
                             density="compact"

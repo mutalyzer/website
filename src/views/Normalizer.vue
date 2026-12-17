@@ -7,7 +7,7 @@
         <v-expansion-panels flat expand-icon="mdi-help" collapse-icon="mdi-help" class="mt-1">
           <v-expansion-panel>
             <v-expansion-panel-title class="text-overline" style="text-transform: none; font-size: 0.8125rem; min-height: 28px; padding: 4px 24px;">Normalize a variant description.</v-expansion-panel-title>
-            <v-expansion-panel-text class="bg-grey-lighten-5">
+            <v-expansion-panel-text class="bg-surface-1">
               <p class="mt-5">
                 The Normalizer accepts as input an interpretable description and
                 provides as primary output its canonical (<a
@@ -318,7 +318,7 @@
                 v-if="infoMessages() && showCorrections"
                 ref="refCorrections"
                 class="pt-5 pr-10 pb-5 pl-10"
-                color="grey-lighten-5"
+                color="surface-1"
               >
                 <div v-if="correctionsPerformed()" class="label-overline">
                   Input Description
@@ -334,7 +334,7 @@
                   <v-alert
                     v-for="(info, index) in response.infos"
                     :key="index"
-                    color="light-blue-lighten-5"
+                    color="info-1"
                     rounded="0"
                     border="start"
                     class="ml-2"
@@ -404,13 +404,13 @@
                 errorsEncountered()
               "
               class="pt-10 pr-10 pb-8 pl-10"
-              color="red-lighten-5"
+              color="error-1"
             >
               <div>
                 <v-alert
                   v-for="(error, index) in response.errors"
                   :key="index"
-                  color="red-lighten-1"
+                  color="error"
                   rounded="0"
                   border="start"
                 >
@@ -502,7 +502,7 @@
                     <v-hover v-slot="{ isHovering, props }">
                       <v-sheet
                         v-bind="props"
-                        :color="isHovering ? 'grey-lighten-3' : ''"
+                        :color="isHovering ? 'surface-3' : ''"
                         class="pa-2 ma-1"
                       >
                         <Description
@@ -1160,9 +1160,9 @@ export default {
           this.response.normalized_description == this.inputDescription &&
           !this.response.infos
         ) {
-          return "green";
+          return "success";
         } else {
-          return "blue";
+          return "info";
         }
       }
     },

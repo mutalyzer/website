@@ -1,5 +1,5 @@
 <template>
-  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="orange-lighten-5">
+  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="warning-1">
     <div>
       <p>
         Reference
@@ -97,7 +97,7 @@
           variant="text"
           size="small"
           color="primary"
-          class="text-uppercase px-0"
+          class="text-uppercase px-2 ml-n2"
           :append-icon="showOlder ? 'mdi-chevron-up' : 'mdi-chevron-down'"
           @click="showOlder = !showOlder"
         >

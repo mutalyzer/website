@@ -1,5 +1,5 @@
 <template>
-  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="orange-lighten-5">
+  <v-sheet class="pt-5 pr-10 pb-8 pl-10" color="warning-1">
     <div>
       <p>
         Reference
