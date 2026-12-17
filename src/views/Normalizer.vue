@@ -837,6 +837,7 @@
 </template>
 
 <script>
+import { defineAsyncComponent } from "vue";
 import MutalyzerService from "../services/MutalyzerService.js";
 import JsonPretty from "../components/JsonPretty.vue";
 import BioTransfer from "../components/BioTransfer.vue";
@@ -848,7 +849,6 @@ import ViewVariants from "../components/ViewVariants.vue";
 import ViewVariantsCore from "../components/ViewVariantsCore.vue";
 import Description from "../components/Description.vue";
 import ChromosomalDescriptions from "../components/ChromosomalDescriptions.vue";
-import DotGraph from "../components/DotGraph.vue";
 import GeneAsReferenceIdError from "../components/GeneAsReferenceIdError.vue";
 import ChromosomeAsReferenceIdError from "../components/ChromosomeAsReferenceIdError.vue";
 import SelectorOptionsError from "../components/SelectorOptionsError.vue";
@@ -869,7 +869,8 @@ export default {
     ViewVariantsCore,
     Description,
     ChromosomalDescriptions,
-    DotGraph,
+    // Graphviz is large: load it when a graph is first shown.
+    DotGraph: defineAsyncComponent(() => import("../components/DotGraph.vue")),
     GeneAsReferenceIdError,
     ChromosomeAsReferenceIdError,
     SelectorOptionsError,

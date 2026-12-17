@@ -651,12 +651,12 @@
 </template>
 
 <script>
+import { defineAsyncComponent } from "vue";
 import MutalyzerService from "../services/MutalyzerService.js";
 import JsonPretty from "../components/JsonPretty.vue";
 import SyntaxError from "../components/SyntaxError.vue";
 import ViewVariantsCore from "../components/ViewVariantsCore.vue";
 import Description from "../components/Description.vue";
-import DotGraph from "../components/DotGraph.vue";
 import AffectedProtein from "../components/AffectedProtein.vue";
 
 export default {
@@ -665,7 +665,8 @@ export default {
     SyntaxError,
     ViewVariantsCore,
     Description,
-    DotGraph,
+    // Graphviz is large: load it when a graph is first shown.
+    DotGraph: defineAsyncComponent(() => import("../components/DotGraph.vue")),
     AffectedProtein,
   },
   props: ["descriptionRouter"],
